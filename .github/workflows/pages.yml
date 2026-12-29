@@ -31,7 +31,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p dist
-          cp index.html write.html login.html post-detail.html exam-detail.html info-detail.html style.css supabase-client.js supabase-listings.js 대신고마크.svg "대신고 긴거.svg" dist/
+          cp index.html write.html login.html profile.html post-detail.html exam-detail.html info-detail.html style.css supabase-client.js supabase-listings.js 대신고마크.svg "대신고 긴거.svg" dist/
           touch dist/.nojekyll
 
       - name: Upload Pages artifact
