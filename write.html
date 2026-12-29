@@ -25,6 +25,7 @@
       </nav>
       <div class="topnav__actions">
         <a class="text-link" href="login.html?returnTo=write.html">로그인</a>
+        <a class="text-link" href="profile.html?returnTo=write.html">닉네임</a>
         <a class="btn btn--primary" href="write.html">글쓰기</a>
       </div>
     </div>
@@ -218,6 +219,7 @@
         <p class="form-toast" id="toast" aria-live="polite" hidden>
           <span id="toast-message"></span>
           <a id="toast-login" href="login.html?returnTo=write.html" hidden>학교 이메일 로그인</a>
+          <a id="toast-profile" href="profile.html?returnTo=write.html" hidden>닉네임 설정</a>
         </p>
 
         <div class="confirm" id="confirm" hidden>
@@ -249,10 +251,12 @@
     const toast = document.getElementById('toast');
     const toastMessage = document.getElementById('toast-message');
     const toastLogin = document.getElementById('toast-login');
+    const toastProfile = document.getElementById('toast-profile');
 
-    function showToast(message, { error = false, needsLogin = false } = {}) {
+    function showToast(message, { error = false, needsLogin = false, needsProfile = false } = {}) {
       toastMessage.textContent = message;
       toastLogin.hidden = !needsLogin;
+      toastProfile.hidden = !needsProfile;
       toast.classList.toggle('form-toast--error', error);
       toast.hidden = false;
     }
@@ -356,6 +360,8 @@
           console.error(error);
           if (error.message === 'AUTH_REQUIRED') {
             showToast('먼저 학교 이메일로 로그인해 주세요.', { error: true, needsLogin: true });
+          } else if (error.message === 'NICKNAME_REQUIRED') {
+            showToast('글을 게시하기 전에 닉네임을 설정해 주세요. 실명은 게시글에 표시하지 않습니다.', { error: true, needsProfile: true });
           } else if (error.message === 'SCHOOL_EMAIL_REQUIRED') {
             showToast('이 게시판은 @dshs.kr 학교 이메일 계정으로만 사용할 수 있습니다.', { error: true });
           } else if (error.message === 'FILE_TOO_LARGE') {
@@ -535,6 +541,13 @@
       const { data: { user }, error: userError } = await client.supabase.auth.getUser();
       if (userError || !user) throw new Error('AUTH_REQUIRED');
       if (!client.isSchoolEmail(user.email)) throw new Error('SCHOOL_EMAIL_REQUIRED');
+      const { data: profile, error: profileError } = await client.supabase
+        .from('board_profiles')
+        .select('nickname')
+        .eq('user_id', user.id)
+        .maybeSingle();
+      if (profileError) throw profileError;
+      if (!profile?.nickname) throw new Error('NICKNAME_REQUIRED');
 
       const files = Array.from(form.querySelectorAll('.file-input'))
         .flatMap((input) => fileSelections.get(input) || []);
