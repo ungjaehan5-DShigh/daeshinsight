@@ -97,8 +97,6 @@
   </footer>
 
   <script type="module">
-    import { ATTACHMENT_BUCKET, supabase } from './supabase-client.js';
-
     const posts = {
       contest: {
         programming: {
@@ -283,23 +281,29 @@
     let post = posts[board] && posts[board][id];
     let savedPost = null;
     let savedAttachments = [];
+    let storageApi = null;
     const navLinks = document.querySelectorAll('[data-section]');
 
     if (!post && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id || '') && boardLabels[board]) {
-      const { data, error } = await supabase
-        .from('board_posts')
-        .select('id, board, status, payload')
-        .eq('id', id)
-        .maybeSingle();
-      if (!error && data && data.board === board) {
-        savedPost = data;
-        post = { ...data.payload, status: data.status };
-        const { data: attachmentData, error: attachmentError } = await supabase
-          .from('board_post_attachments')
-          .select('id, file_name, content_type, size_bytes, object_path')
-          .eq('post_id', id)
-          .order('created_at');
-        if (!attachmentError) savedAttachments = attachmentData || [];
+      try {
+        storageApi = await import('./supabase-client.js');
+        const { data, error } = await storageApi.supabase
+          .from('board_posts')
+          .select('id, board, status, payload')
+          .eq('id', id)
+          .maybeSingle();
+        if (!error && data && data.board === board) {
+          savedPost = data;
+          post = { ...data.payload, status: data.status };
+          const { data: attachmentData, error: attachmentError } = await storageApi.supabase
+            .from('board_post_attachments')
+            .select('id, file_name, content_type, size_bytes, object_path')
+            .eq('post_id', id)
+            .order('created_at');
+          if (!attachmentError) savedAttachments = attachmentData || [];
+        }
+      } catch (error) {
+        console.warn('Could not load the saved post. Check the connection and sign in.', error);
       }
     }
 
@@ -425,8 +429,8 @@
           button.addEventListener('click', async () => {
             button.disabled = true;
             status.textContent = '파일을 내려받는 중입니다…';
-            const { data: fileBlob, error } = await supabase.storage
-              .from(ATTACHMENT_BUCKET)
+            const { data: fileBlob, error } = await storageApi.supabase.storage
+              .from(storageApi.ATTACHMENT_BUCKET)
               .download(attachment.object_path);
             button.disabled = false;
             if (error || !fileBlob) {
