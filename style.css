@@ -1788,13 +1788,41 @@ main {
 }
 
 .login-status,
-.signed-in-email {
+.signed-in-profile {
   color: var(--muted);
   font-size: 14px;
 }
 
 .signed-in-card[hidden] {
   display: none;
+}
+
+.profile-form,
+.profile-gate {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.profile-form[hidden],
+.profile-gate[hidden] {
+  display: none;
+}
+
+.profile-status,
+.profile-return {
+  color: var(--primary);
+  font-size: 14px;
+}
+
+.profile-status--error {
+  color: var(--error);
+}
+
+.card__author {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
 }
 
 .attachment-section {
