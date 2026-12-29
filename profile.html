@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>닉네임 설정 · 대신인사이트(Daeshinsight)</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topnav">
+    <div class="topnav__inner">
+      <a class="wordmark" href="index.html">
+        <img class="wordmark__mark" src="대신고마크.svg" alt="대신고등학교 마크" />
+        <span class="wordmark__label"><span>대신인사이트</span><span class="wordmark__en">(Daeshinsight)</span></span>
+      </a>
+      <nav class="topnav__menu" aria-label="주 메뉴">
+        <a class="topnav__link" href="index.html#contests">대회 모집</a>
+        <a class="topnav__link" href="index.html#exams">내신 대비</a>
+        <a class="topnav__link" href="index.html#info">정보글</a>
+      </nav>
+      <div class="topnav__actions">
+        <a class="text-link" href="login.html?returnTo=profile.html">로그인</a>
+        <a class="text-link" href="profile.html">닉네임</a>
+        <a class="btn btn--primary" href="write.html">글쓰기</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="form-hero">
+      <div class="form-hero__inner">
+        <a class="back-link" href="index.html">← 게시판으로</a>
+        <h1 class="form-hero__title">닉네임 설정</h1>
+        <p class="form-hero__sub">실명 대신 게시글에 표시할 이름을 정해 주세요. 실명은 받거나 공개하지 않습니다.</p>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <div class="form-section__inner">
+        <form class="post-form profile-form" id="profile-form" hidden>
+          <div class="field">
+            <label class="field__label" for="nickname">닉네임</label>
+            <input class="input" id="nickname" name="nickname" type="text" minlength="2" maxlength="20" autocomplete="nickname" required placeholder="예: 푸른별" />
+            <p class="field__help">2~20자. 이메일 주소는 닉네임으로 사용할 수 없습니다. 다른 로그인 학생과 구분되도록 고유한 이름을 골라 주세요.</p>
+            <p class="field__error" id="nickname-error" aria-live="polite"></p>
+          </div>
+          <button class="btn btn--primary" id="save-nickname" type="submit">닉네임 저장</button>
+          <p class="profile-status" id="profile-status" aria-live="polite"></p>
+          <a class="profile-return" id="profile-return" href="index.html" hidden>계속하기</a>
+        </form>
+
+        <section class="post-form profile-gate" id="profile-gate" hidden>
+          <h2 class="detail-section-title">학교 이메일 로그인이 필요합니다</h2>
+          <p class="confirm__body">닉네임은 학교 계정에 연결해 저장합니다. 먼저 학교 이메일로 로그인해 주세요.</p>
+          <a class="btn btn--primary" id="profile-login" href="login.html?returnTo=profile.html">학교 이메일 로그인</a>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__signature"><img src="대신고 긴거.svg" alt="대신고등학교 로고" /></div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { isSchoolEmail, supabase } from './supabase-client.js';
+
+    const form = document.getElementById('profile-form');
+    const gate = document.getElementById('profile-gate');
+    const nicknameInput = document.getElementById('nickname');
+    const nicknameError = document.getElementById('nickname-error');
+    const status = document.getElementById('profile-status');
+    const saveButton = document.getElementById('save-nickname');
+    const returnLink = document.getElementById('profile-return');
+    const allowedReturnPaths = new Set([
+      'index.html', 'index.html#contests', 'index.html#exams', 'index.html#info',
+      'write.html', 'post-detail.html', 'profile.html'
+    ]);
+    const requestedReturn = new URLSearchParams(location.search).get('returnTo');
+    const returnTo = allowedReturnPaths.has(requestedReturn) ? requestedReturn : 'index.html';
+    returnLink.href = returnTo;
+
+    const { data: { user }, error: userError } = await supabase.auth.getUser();
+    if (userError || !user || !isSchoolEmail(user.email)) {
+      gate.hidden = false;
+    } else {
+      form.hidden = false;
+      const { data: profile, error } = await supabase
+        .from('board_profiles')
+        .select('nickname')
+        .eq('user_id', user.id)
+        .maybeSingle();
+      if (error) {
+        status.textContent = '닉네임 정보를 불러오지 못했습니다. 다시 로그인해 주세요.';
+        status.classList.add('profile-status--error');
+      } else if (profile?.nickname) {
+        nicknameInput.value = profile.nickname;
+        status.textContent = `현재 닉네임: ${profile.nickname}`;
+      }
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const nickname = nicknameInput.value.trim();
+        const characterCount = Array.from(nickname).length;
+        nicknameError.textContent = '';
+        status.classList.remove('profile-status--error');
+        returnLink.hidden = true;
+
+        if (characterCount < 2 || characterCount > 20 || nickname.includes('@') || /[\u0000-\u001f\u007f]/.test(nickname)) {
+          nicknameError.textContent = '닉네임은 2~20자여야 하며 이메일 주소나 제어 문자는 사용할 수 없습니다.';
+          nicknameInput.setAttribute('aria-invalid', 'true');
+          nicknameInput.focus();
+          return;
+        }
+
+        nicknameInput.removeAttribute('aria-invalid');
+        saveButton.disabled = true;
+        status.textContent = '저장 중입니다…';
+        const { error: saveError } = await supabase
+          .from('board_profiles')
+          .upsert({ user_id: user.id, nickname, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+        saveButton.disabled = false;
+
+        if (saveError) {
+          status.textContent = saveError.code === '23505'
+            ? '이미 사용 중인 닉네임입니다. 다른 이름을 골라 주세요.'
+            : '저장하지 못했습니다. 로그인과 연결 상태를 확인해 주세요.';
+          status.classList.add('profile-status--error');
+          return;
+        }
+
+        status.textContent = `닉네임 “${nickname}”을 저장했습니다. 게시글에는 이 이름만 표시됩니다.`;
+        returnLink.hidden = false;
+      });
+    }
+  </script>
+</body>
+</html>
