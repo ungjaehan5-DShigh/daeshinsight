@@ -3,13 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>새 글 작성 · 학생 게시판</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Nanum+Myeongjo:wght@400;700&family=Inter:wght@400;500&display=swap"
-    rel="stylesheet"
-  />
+  <title>새 글 작성 · 대신인사이트(Daeshinsight)</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link
     rel="stylesheet"
     href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css"
@@ -20,8 +15,8 @@
   <header class="topnav">
     <div class="topnav__inner">
       <a class="wordmark" href="index.html">
-        <span class="wordmark__dot" aria-hidden="true"></span>
-        학생 게시판
+        <img class="wordmark__mark" src="대신고마크.svg" alt="대신고등학교 마크" />
+        <span class="wordmark__label"><span>대신인사이트</span><span class="wordmark__en">(Daeshinsight)</span></span>
       </a>
       <nav class="topnav__menu" aria-label="주 메뉴">
         <a class="topnav__link" href="index.html#contests">대회 모집</a>
@@ -29,7 +24,7 @@
         <a class="topnav__link" href="index.html#info">정보글</a>
       </nav>
       <div class="topnav__actions">
-        <a class="text-link" href="#">로그인</a>
+        <a class="text-link" href="login.html?returnTo=write.html">로그인</a>
         <a class="btn btn--primary" href="write.html">글쓰기</a>
       </div>
     </div>
@@ -48,6 +43,9 @@
 
     <section class="form-section">
       <div class="form-section__inner">
+        <p class="storage-note" role="note">
+          @dshs.kr로 로그인해야 제출할 수 있습니다. 첨부파일은 비공개 저장소에 보관되며, 승인 전에는 작성자만 내려받을 수 있습니다. 파일당 최대 20MB입니다.
+        </p>
         <div class="write-body" id="write-body">
           <div class="board-selector" role="tablist" aria-label="게시판 선택">
             <button class="board-option board-option--active" data-board="contests" type="button" role="tab" aria-selected="true">대회 모집</button>
@@ -82,6 +80,12 @@
               <label class="field__label" for="f-c-desc">설명 <span class="req">*</span></label>
               <textarea class="input input--area" id="f-c-desc" data-required="true" data-type="text" data-error="설명을 입력해 주세요." rows="5" placeholder="대회 개요, 모집 역할, 자격 요건 등을 적어 주세요."></textarea>
               <p class="field__error" aria-live="polite"></p>
+            </div>
+            <div class="field file-field">
+              <label class="field__label" for="f-c-files">대회 공지·요강 첨부 <span class="field__optional">선택</span></label>
+              <input class="file-input" id="f-c-files" data-file-list="c-file-list" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.ppt,.pptx,.xls,.xlsx" />
+              <p class="field__help">공고문, 대회 요강, 포스터 등 관련 파일을 붙일 수 있습니다.</p>
+              <ul class="file-list" id="c-file-list" aria-live="polite" hidden></ul>
             </div>
             <div class="form-divider"></div>
             <div class="form-actions">
@@ -155,6 +159,12 @@
                 <p class="field__error" aria-live="polite"></p>
               </div>
             </div>
+            <div class="field file-field">
+              <label class="field__label" for="f-e-files">문제 원본·학습 자료 첨부 <span class="field__optional">선택</span></label>
+              <input class="file-input" id="f-e-files" data-file-list="e-file-list" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.ppt,.pptx,.xls,.xlsx" />
+              <p class="field__help">문제지, 요약 노트 등 게시글과 함께 볼 자료를 붙일 수 있습니다.</p>
+              <ul class="file-list" id="e-file-list" aria-live="polite" hidden></ul>
+            </div>
             <div class="form-divider"></div>
             <div class="form-actions">
               <button class="btn btn--secondary btn-draft" type="button">임시저장</button>
@@ -186,9 +196,15 @@
               <p class="field__error" aria-live="polite"></p>
             </div>
             <div class="field">
-              <label class="field__label" for="f-i-source">출처 <span class="req">*</span></label>
-              <input class="input" id="f-i-source" data-required="true" data-type="text" data-error="출처를 입력해 주세요." type="text" placeholder="작성 부서 또는 링크" />
+              <label class="field__label" for="f-i-source">출처 <span class="field__optional">선택</span></label>
+              <input class="input" id="f-i-source" data-type="text" type="text" placeholder="작성 부서 또는 링크 (없어도 됩니다)" />
               <p class="field__error" aria-live="polite"></p>
+            </div>
+            <div class="field file-field">
+              <label class="field__label" for="f-i-files">관련 파일 첨부 <span class="field__optional">선택</span></label>
+              <input class="file-input" id="f-i-files" data-file-list="i-file-list" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.ppt,.pptx,.xls,.xlsx" />
+              <p class="field__help">안내문, 이미지, 참고 자료 등을 붙일 수 있습니다.</p>
+              <ul class="file-list" id="i-file-list" aria-live="polite" hidden></ul>
             </div>
             <div class="form-divider"></div>
             <div class="form-actions">
@@ -199,15 +215,16 @@
           </form>
         </div>
 
-        <p class="form-toast" id="toast" aria-live="polite" hidden></p>
+        <p class="form-toast" id="toast" aria-live="polite" hidden>
+          <span id="toast-message"></span>
+          <a id="toast-login" href="login.html?returnTo=write.html" hidden>학교 이메일 로그인</a>
+        </p>
 
         <div class="confirm" id="confirm" hidden>
           <h2 class="confirm__title">제출 완료</h2>
-          <p class="confirm__body">
-            관리자 승인 대기 상태입니다. 승인 완료 시 게시판에 공개됩니다.
-          </p>
+          <p class="confirm__body" id="confirm-body">글이 승인 대기 상태로 저장되었습니다.</p>
           <div class="confirm__actions">
-            <a class="btn btn--secondary" href="index.html">게시판으로</a>
+            <a class="btn btn--secondary" id="confirm-detail-link" href="index.html">제출한 글 보기</a>
             <a class="btn btn--primary" href="write.html">새 글 작성</a>
           </div>
         </div>
@@ -217,12 +234,14 @@
 
   <footer class="footer">
     <div class="footer__inner">
-      <p class="footer__brand">학생 게시판</p>
-      <p class="footer__note">우리 학교 학생 전용 · 관리자 승인 후 게시</p>
+      <div class="footer__signature"><img src="대신고 긴거.svg" alt="대신고등학교 로고" /></div>
     </div>
   </footer>
 
-  <script>
+  <script type="module">
+    import { Upload } from 'https://esm.sh/tus-js-client@4.3.1';
+    import { ATTACHMENT_BUCKET, MAX_ATTACHMENT_BYTES, isSchoolEmail, SUPABASE_PROJECT_REF, SUPABASE_PUBLISHABLE_KEY, supabase } from './supabase-client.js';
+
     const today = new Date().toISOString().split('T')[0];
     document.getElementById('f-c-deadline').min = today;
 
@@ -231,6 +250,15 @@
     const writeBody = document.getElementById('write-body');
     const confirmPanel = document.getElementById('confirm');
     const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toast-message');
+    const toastLogin = document.getElementById('toast-login');
+
+    function showToast(message, { error = false, needsLogin = false } = {}) {
+      toastMessage.textContent = message;
+      toastLogin.hidden = !needsLogin;
+      toast.classList.toggle('form-toast--error', error);
+      toast.hidden = false;
+    }
 
     function switchBoard(board) {
       boardOptions.forEach((o) => {
@@ -315,12 +343,33 @@
     }
 
     boardForms.forEach((form) => {
-      form.addEventListener('submit', (e) => {
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
-        if (validateForm(form)) {
+        if (!validateForm(form)) return;
+
+        const submitButton = form.querySelector('[type="submit"]');
+        submitButton.disabled = true;
+        showToast('글과 첨부파일을 안전하게 저장하는 중입니다.');
+        try {
+          await savePost(form);
           writeBody.hidden = true;
           confirmPanel.hidden = false;
           window.scrollTo(0, 0);
+        } catch (error) {
+          console.error(error);
+          if (error.message === 'AUTH_REQUIRED') {
+            showToast('먼저 학교 이메일로 로그인해 주세요.', { error: true, needsLogin: true });
+          } else if (error.message === 'SCHOOL_EMAIL_REQUIRED') {
+            showToast('이 게시판은 @dshs.kr 학교 이메일 계정으로만 사용할 수 있습니다.', { error: true });
+          } else if (error.message === 'FILE_TOO_LARGE') {
+            showToast('첨부파일은 파일당 20MB 이하로 선택해 주세요.', { error: true });
+          } else if (error.message === 'FILE_EMPTY') {
+            showToast('빈 파일은 첨부할 수 없습니다.', { error: true });
+          } else {
+            showToast('저장에 실패했습니다. 잠시 후 다시 시도해 주세요. 입력 내용은 아직 게시되지 않았습니다.', { error: true });
+          }
+        } finally {
+          submitButton.disabled = false;
         }
       });
       form.querySelectorAll('[data-required="true"]').forEach((input) => {
@@ -336,11 +385,218 @@
 
     document.querySelectorAll('.btn-draft').forEach((btn) => {
       btn.addEventListener('click', () => {
-        toast.textContent = '임시저장되었습니다.';
-        toast.hidden = false;
-        setTimeout(() => (toast.hidden = true), 2400);
+        showToast('임시저장 기능은 아직 연결되지 않았습니다. 제출하지 않으면 내용은 저장되지 않습니다.', { error: true });
       });
     });
+
+    const fileSelections = new Map();
+
+    function renderSelectedFiles(input) {
+      const list = document.getElementById(input.dataset.fileList);
+      const files = fileSelections.get(input) || [];
+      list.replaceChildren();
+      files.forEach((file, index) => {
+          const item = document.createElement('li');
+          const name = document.createElement('span');
+          const size = document.createElement('span');
+          const remove = document.createElement('button');
+          name.className = 'file-list__name';
+          name.textContent = file.name;
+          size.className = 'file-list__size';
+          const displaySize = file.size < 1024 * 1024
+            ? `${Math.max(1, Math.round(file.size / 1024))} KB`
+            : `${(file.size / (1024 * 1024)).toFixed(1)} MB`;
+          size.textContent = displaySize;
+          remove.className = 'file-remove';
+          remove.type = 'button';
+          remove.textContent = '×';
+          remove.setAttribute('aria-label', `${file.name} 첨부 제거`);
+          remove.addEventListener('click', () => {
+            const remaining = (fileSelections.get(input) || []).filter((_, fileIndex) => fileIndex !== index);
+            fileSelections.set(input, remaining);
+            const transfer = new DataTransfer();
+            remaining.forEach((selectedFile) => transfer.items.add(selectedFile));
+            input.files = transfer.files;
+            renderSelectedFiles(input);
+          });
+          item.append(name, size, remove);
+          list.appendChild(item);
+      });
+      list.hidden = files.length === 0;
+    }
+
+    document.querySelectorAll('.file-input').forEach((input) => {
+      input.addEventListener('change', () => {
+        fileSelections.set(input, Array.from(input.files || []));
+        renderSelectedFiles(input);
+      });
+    });
+
+    const mimeByExtension = {
+      pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp',
+      doc: 'application/msword',
+      docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      ppt: 'application/vnd.ms-powerpoint',
+      pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+      xls: 'application/vnd.ms-excel',
+      xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    };
+
+    function getContentType(file) {
+      const extension = file.name.split('.').pop().toLowerCase();
+      return mimeByExtension[extension] || file.type || 'application/octet-stream';
+    }
+
+    async function uploadResumable(file, objectPath, contentType, onProgress) {
+      const { data: { session }, error } = await supabase.auth.getSession();
+      if (error || !session) throw new Error('AUTH_REQUIRED');
+      return new Promise((resolve, reject) => {
+        const upload = new Upload(file, {
+          endpoint: `https://${SUPABASE_PROJECT_REF}.storage.supabase.co/storage/v1/upload/resumable`,
+          retryDelays: [0, 3000, 5000, 10000, 20000],
+          headers: {
+            authorization: `Bearer ${session.access_token}`,
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+          },
+          uploadDataDuringCreation: true,
+          removeFingerprintOnSuccess: true,
+          chunkSize: 6 * 1024 * 1024,
+          metadata: {
+            bucketName: ATTACHMENT_BUCKET,
+            objectName: objectPath,
+            contentType,
+            cacheControl: '3600',
+          },
+          onError: reject,
+          onProgress: (uploaded, total) => onProgress(Math.floor((uploaded / total) * 100)),
+          onSuccess: resolve,
+        });
+        upload.start();
+      });
+    }
+
+    function getSelectedLabel(id) {
+      const select = document.getElementById(id);
+      return select.options[select.selectedIndex]?.textContent.trim() || '';
+    }
+
+    function makePayload(form) {
+      const board = form.dataset.boardForm;
+      const created = new Date().toLocaleDateString('ko-KR');
+      if (board === 'contests') {
+        const sourceUrl = document.getElementById('f-c-source').value.trim();
+        return {
+          title: document.getElementById('f-c-title').value.trim(),
+          category: '대회 모집',
+          dday: '승인 후 표시',
+          deadline: document.getElementById('f-c-deadline').value,
+          capacity: `${document.getElementById('f-c-capacity').value}명`,
+          content: [document.getElementById('f-c-desc').value.trim()],
+          source: '대회 공지',
+          sourceUrl,
+          date: `${created} 작성`,
+        };
+      }
+      if (board === 'exams') {
+        const subject = getSelectedLabel('f-e-subject');
+        const kind = getSelectedLabel('f-e-type');
+        const isProblem = document.getElementById('f-e-type').value === 'problem';
+        return {
+          title: `${subject} · ${kind} · ${document.getElementById('f-e-scope').value.trim()}`,
+          category: subject,
+          kind,
+          grade: getSelectedLabel('f-e-grade'),
+          scope: document.getElementById('f-e-scope').value.trim(),
+          date: `${created} 작성`,
+          content: [document.getElementById('f-e-content').value.trim()],
+          answers: isProblem ? document.getElementById('f-e-answer').value.split(/\r?\n/).map((line) => line.trim()).filter(Boolean) : [],
+          solutions: isProblem ? document.getElementById('f-e-solution').value.split(/\r?\n/).map((line) => line.trim()).filter(Boolean) : [],
+        };
+      }
+      const source = document.getElementById('f-i-source').value.trim();
+      const sourceUrl = /^https?:\/\//i.test(source) ? source : '';
+      return {
+        title: document.getElementById('f-i-title').value.trim(),
+        category: getSelectedLabel('f-i-category'),
+        source: sourceUrl ? '출처 링크' : source,
+        sourceUrl,
+        date: `${created} 작성`,
+        content: [document.getElementById('f-i-content').value.trim()],
+      };
+    }
+
+    async function savePost(form) {
+      const { data: { user }, error: userError } = await supabase.auth.getUser();
+      if (userError || !user) throw new Error('AUTH_REQUIRED');
+      if (!isSchoolEmail(user.email)) throw new Error('SCHOOL_EMAIL_REQUIRED');
+
+      const files = Array.from(form.querySelectorAll('.file-input'))
+        .flatMap((input) => fileSelections.get(input) || []);
+      if (files.some((file) => file.size === 0)) throw new Error('FILE_EMPTY');
+      if (files.some((file) => file.size > MAX_ATTACHMENT_BYTES)) throw new Error('FILE_TOO_LARGE');
+
+      const boardByForm = { contests: 'contest', exams: 'exam', info: 'info' };
+      const board = boardByForm[form.dataset.boardForm];
+      const postId = crypto.randomUUID();
+      const payload = makePayload(form);
+      const { error: postError } = await supabase.from('board_posts').insert({
+        id: postId,
+        board,
+        author_id: user.id,
+        status: 'pending_review',
+        payload,
+      });
+      if (postError) throw postError;
+
+      const uploadedPaths = [];
+      try {
+        const attachmentRows = [];
+        for (const [index, file] of files.entries()) {
+          const objectPath = `${user.id}/${postId}/${crypto.randomUUID()}`;
+          const contentType = getContentType(file);
+          if (file.size > 6 * 1024 * 1024) {
+            await uploadResumable(file, objectPath, contentType, (percent) => {
+              showToast(`첨부파일 ${index + 1}/${files.length} 업로드 중 · ${percent}%`);
+            });
+          } else {
+            showToast(`첨부파일 ${index + 1}/${files.length} 업로드 중…`);
+            const { error: uploadError } = await supabase.storage
+              .from(ATTACHMENT_BUCKET)
+              .upload(objectPath, file, { contentType, upsert: false });
+            if (uploadError) throw uploadError;
+          }
+          uploadedPaths.push(objectPath);
+          attachmentRows.push({
+            post_id: postId,
+            owner_id: user.id,
+            bucket_id: ATTACHMENT_BUCKET,
+            object_path: objectPath,
+            file_name: file.name,
+            content_type: contentType,
+            size_bytes: file.size,
+          });
+        }
+
+        if (attachmentRows.length) {
+          const { error: metadataError } = await supabase.from('board_post_attachments').insert(attachmentRows);
+          if (metadataError) throw metadataError;
+        }
+      } catch (uploadError) {
+        if (uploadedPaths.length) {
+          await supabase.storage.from(ATTACHMENT_BUCKET).remove(uploadedPaths);
+        }
+        await supabase.from('board_posts').delete().eq('id', postId);
+        throw uploadError;
+      }
+
+      document.getElementById('confirm-body').textContent =
+        `승인 대기 상태로 저장했습니다. 첨부파일 ${files.length}개는 비공개 저장소에 보관되며, 승인 전에는 작성자만 내려받을 수 있습니다.`;
+      const detailUrl = new URL('post-detail.html', location.href);
+      detailUrl.searchParams.set('board', board);
+      detailUrl.searchParams.set('id', postId);
+      document.getElementById('confirm-detail-link').href = detailUrl.href;
+      showToast('게시글과 첨부파일을 저장했습니다.');
+    }
   </script>
 </body>
 </html>
