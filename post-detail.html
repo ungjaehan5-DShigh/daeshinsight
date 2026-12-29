@@ -114,6 +114,8 @@
   </footer>
 
   <script type="module">
+    import { formatSchoolDateTime, getDeadlineInfo } from './school-time.js';
+
     const posts = {
       contest: {
         programming: {
@@ -374,7 +376,7 @@
 
       if (board === 'contest') {
         appendMeta(post.host || '주최 미기재');
-        appendMeta(post.dday);
+        appendMeta(getDeadlineInfo(post.deadline).label);
         appendMeta(`${post.deadline} 마감`);
         const facts = document.getElementById('detail-facts');
         [
@@ -532,7 +534,7 @@
           author.textContent = nicknames.get(comment.author_id) || '학생';
           time.className = 'comment__time';
           time.dateTime = comment.created_at;
-          time.textContent = new Date(comment.created_at).toLocaleString('ko-KR', { dateStyle: 'medium', timeStyle: 'short' });
+          time.textContent = formatSchoolDateTime(comment.created_at);
           body.className = 'comment__body';
           body.textContent = comment.body;
           head.append(author, time);

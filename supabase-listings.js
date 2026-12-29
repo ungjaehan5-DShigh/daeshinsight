@@ -1,4 +1,5 @@
 import { isSchoolEmail, supabase } from './supabase-client.js';
+import { applyDeadline, formatSchoolDate } from './school-time.js';
 
 const subjectValues = {
   수학: 'math', 영어: 'eng', 국어: 'kor', 사회: 'soc', 과학: 'sci', 기타: 'etc',
@@ -41,33 +42,21 @@ function addContestCard(row) {
   const category = payload.category && payload.category !== '대회 모집' ? payload.category : '기타';
   const categoryCode = ({ '정보·IT': 'it', 과학: 'science', '인문·사회': 'humanities', 예술: 'art', 수학: 'math', '경영·경제': 'business' })[category] || 'other';
   const deadline = payload.deadline || '';
-  let days = null;
-  if (deadline) {
-    const end = new Date(`${deadline}T00:00:00`);
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    days = Math.ceil((end.getTime() - today.getTime()) / 86400000);
-  }
-  const isClosed = days !== null && days < 0;
-  const dday = days === null ? '모집 중' : isClosed ? '모집 마감' : `D-${days}`;
   const href = `post-detail.html?board=contest&id=${encodeURIComponent(row.id)}`;
-  const { card } = appendCardFrame(grid, row, category, dday, href);
+  const { card } = appendCardFrame(grid, row, category, '모집 중', href);
   const cardLink = card.parentElement;
   const top = card.querySelector('.card__top');
   const ddayEl = top.querySelector('.card__tag');
-  ddayEl.className = `dday${days !== null && days >= 0 && days <= 5 ? ' dday--soon' : ''}${days !== null && days >= 0 && days <= 2 ? ' dday--urgent' : ''}${isClosed ? ' dday--closed' : ''}`;
-  if (isClosed) card.classList.add('card--closed');
+  applyDeadline(card, ddayEl, deadline);
   card.dataset.category = categoryCode;
   const host = makeElement('p', 'card__host', payload.host || '주최 미기재');
   const author = makeElement('p', 'card__author', `작성자 ${row.author_nickname || '학생'}`);
-  const ddayNode = ddayEl;
   const separator = makeElement('div', 'card__divider');
   const metaRow = makeElement('div', 'card__meta');
   const capacity = makeElement('span', 'card__cap', payload.capacity || '모집 인원 미기재');
   const date = makeElement('span', 'card__date', deadline ? `${deadline} 마감` : '마감일 미기재');
   metaRow.append(capacity, date);
   card.append(host, author, separator, metaRow);
-  ddayNode.textContent = dday;
   const activeFilter = document.querySelector('#panel-contests .filter--active')?.dataset.filter || 'all';
   if (activeFilter !== 'all' && activeFilter !== categoryCode) cardLink.style.display = 'none';
 }
@@ -94,7 +83,7 @@ function addExamCard(row) {
   const contentCount = Array.isArray(payload.content) ? payload.content.length : 0;
   const capText = kind === '직접 만든 문제' ? `${contentCount}문제` : kind === '공개 기출 링크' ? '외부 링크' : '자료';
   const cap = makeElement('span', 'card__cap', capText);
-  const date = makeElement('span', 'card__date', payload.date || new Date(row.created_at).toLocaleDateString('ko-KR'));
+  const date = makeElement('span', 'card__date', payload.date || formatSchoolDate(row.created_at));
   metaRow.append(cap, date);
   card.append(host, author, divider, metaRow);
   const filters = {};
@@ -116,7 +105,7 @@ function addInfoCard(row) {
   const divider = makeElement('div', 'card__divider');
   const meta = makeElement('div', 'card__meta');
   const source = makeElement('span', 'card__date', payload.source ? `출처 ${payload.source}` : '출처 없음');
-  const date = makeElement('span', 'card__date', payload.date || new Date(row.created_at).toLocaleDateString('ko-KR'));
+  const date = makeElement('span', 'card__date', payload.date || formatSchoolDate(row.created_at));
   meta.append(source, date);
   card.append(author, divider, meta);
   const activeFilter = document.querySelector('#info-filters .filter--active')?.dataset.filter || 'all';

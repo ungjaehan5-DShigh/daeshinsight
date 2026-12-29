@@ -34,7 +34,7 @@
         <div class="hero__inner">
           <h1 class="hero__title">지금 모집 중인 대회</h1>
           <p class="hero__sub">관리자 승인을 거친 모집글만 공개됩니다. 마감일과 모집 인원을 확인하고 신청하세요.</p>
-          <p class="hero__count"><span class="hero__count-strong">5</span>개 대회 모집 중<span class="hero__count-divider" aria-hidden="true"></span>2개 마감 임박</p>
+          <p class="hero__count"><span class="hero__count-strong" id="contest-open-count">5</span>개 대회 모집 중<span class="hero__count-divider" aria-hidden="true"></span><span><span id="contest-soon-count">2</span>개 마감 임박</span></p>
         </div>
       </section>
       <section class="list">
@@ -50,12 +50,12 @@
             <button class="filter" role="tab" aria-selected="false" data-filter="other">기타</button>
           </div>
           <div class="grid" id="contest-grid">
-            <a class="card-link" href="post-detail.html?board=contest&amp;id=programming"><article class="card" data-category="it"><div class="card__top"><span class="badge">정보·IT</span><span class="dday">D-12</span></div><h2 class="card__title">제19회 전국고등학생 프로그래밍 경진대회</h2><p class="card__host">정보과학교사협회 주최</p><div class="card__divider"></div><div class="card__meta"><span class="card__cap"><strong>4</strong>명 모집</span><span class="card__date">01.06 마감</span></div></article></a>
-            <a class="card-link" href="post-detail.html?board=contest&amp;id=science-fair"><article class="card" data-category="science"><div class="card__top"><span class="badge">과학</span><span class="dday dday--soon">D-5</span></div><h2 class="card__title">2026 전국 학생 과학탐구 발표대회</h2><p class="card__host">한국과학창의재단 주최</p><div class="card__divider"></div><div class="card__meta"><span class="card__cap"><strong>3</strong>명 모집</span><span class="card__date">12.30 마감</span></div></article></a>
-            <a class="card-link" href="post-detail.html?board=contest&amp;id=business-idea"><article class="card" data-category="business"><div class="card__top"><span class="badge">경영·경제</span><span class="dday dday--urgent">D-2</span></div><h2 class="card__title">제10회 청소년 비즈니스 아이디어 경진대회</h2><p class="card__host">전국경제교사연합회 주최</p><div class="card__divider"></div><div class="card__meta"><span class="card__cap"><strong>5</strong>명 모집</span><span class="card__date">12.27 마감</span></div></article></a>
-            <a class="card-link" href="post-detail.html?board=contest&amp;id=debate"><article class="card" data-category="humanities"><div class="card__top"><span class="badge">인문·사회</span><span class="dday">D-8</span></div><h2 class="card__title">전국 고등학생 토론 대회</h2><p class="card__host">한국토론교육협의회 주최</p><div class="card__divider"></div><div class="card__meta"><span class="card__cap"><strong>3</strong>명 모집</span><span class="card__date">01.02 마감</span></div></article></a>
-            <a class="card-link" href="post-detail.html?board=contest&amp;id=art-festival"><article class="card card--closed" data-category="art"><div class="card__top"><span class="badge">예술</span><span class="dday dday--closed">모집 마감</span></div><h2 class="card__title">2026 학생 예술 창작 대전</h2><p class="card__host">예술교육진흥원 주최</p><div class="card__divider"></div><div class="card__meta"><span class="card__cap"><strong>2</strong>명 모집</span><span class="card__date">12.22 마감</span></div></article></a>
-            <a class="card-link" href="post-detail.html?board=contest&amp;id=math-olympiad"><article class="card" data-category="math"><div class="card__top"><span class="badge">수학</span><span class="dday">D-20</span></div><h2 class="card__title">제15회 전국학생 수학 올림피아드</h2><p class="card__host">대한수학회 주최</p><div class="card__divider"></div><div class="card__meta"><span class="card__cap"><strong>6</strong>명 모집</span><span class="card__date">01.14 마감</span></div></article></a>
+            <a class="card-link" href="post-detail.html?board=contest&amp;id=programming"><article class="card" data-deadline="2027-01-06" data-category="it"><div class="card__top"><span class="badge">정보·IT</span><span class="dday">D-12</span></div><h2 class="card__title">제19회 전국고등학생 프로그래밍 경진대회</h2><p class="card__host">정보과학교사협회 주최</p><div class="card__divider"></div><div class="card__meta"><span class="card__cap"><strong>4</strong>명 모집</span><span class="card__date">01.06 마감</span></div></article></a>
+            <a class="card-link" href="post-detail.html?board=contest&amp;id=science-fair"><article class="card" data-deadline="2026-12-30" data-category="science"><div class="card__top"><span class="badge">과학</span><span class="dday dday--soon">D-5</span></div><h2 class="card__title">2026 전국 학생 과학탐구 발표대회</h2><p class="card__host">한국과학창의재단 주최</p><div class="card__divider"></div><div class="card__meta"><span class="card__cap"><strong>3</strong>명 모집</span><span class="card__date">12.30 마감</span></div></article></a>
+            <a class="card-link" href="post-detail.html?board=contest&amp;id=business-idea"><article class="card" data-deadline="2026-12-27" data-category="business"><div class="card__top"><span class="badge">경영·경제</span><span class="dday dday--urgent">D-2</span></div><h2 class="card__title">제10회 청소년 비즈니스 아이디어 경진대회</h2><p class="card__host">전국경제교사연합회 주최</p><div class="card__divider"></div><div class="card__meta"><span class="card__cap"><strong>5</strong>명 모집</span><span class="card__date">12.27 마감</span></div></article></a>
+            <a class="card-link" href="post-detail.html?board=contest&amp;id=debate"><article class="card" data-deadline="2027-01-02" data-category="humanities"><div class="card__top"><span class="badge">인문·사회</span><span class="dday">D-8</span></div><h2 class="card__title">전국 고등학생 토론 대회</h2><p class="card__host">한국토론교육협의회 주최</p><div class="card__divider"></div><div class="card__meta"><span class="card__cap"><strong>3</strong>명 모집</span><span class="card__date">01.02 마감</span></div></article></a>
+            <a class="card-link" href="post-detail.html?board=contest&amp;id=art-festival"><article class="card card--closed" data-deadline="2026-12-22" data-category="art"><div class="card__top"><span class="badge">예술</span><span class="dday dday--closed">모집 마감</span></div><h2 class="card__title">2026 학생 예술 창작 대전</h2><p class="card__host">예술교육진흥원 주최</p><div class="card__divider"></div><div class="card__meta"><span class="card__cap"><strong>2</strong>명 모집</span><span class="card__date">12.22 마감</span></div></article></a>
+            <a class="card-link" href="post-detail.html?board=contest&amp;id=math-olympiad"><article class="card" data-deadline="2027-01-14" data-category="math"><div class="card__top"><span class="badge">수학</span><span class="dday">D-20</span></div><h2 class="card__title">제15회 전국학생 수학 올림피아드</h2><p class="card__host">대한수학회 주최</p><div class="card__divider"></div><div class="card__meta"><span class="card__cap"><strong>6</strong>명 모집</span><span class="card__date">01.14 마감</span></div></article></a>
           </div>
         </div>
       </section>
@@ -188,11 +188,27 @@
       filterInfoCards();
     }));
 
+    function updateContestCounts() {
+      document.getElementById('contest-open-count').textContent =
+        document.querySelectorAll('#contest-grid .card:not(.card--closed)').length;
+      document.getElementById('contest-soon-count').textContent =
+        document.querySelectorAll('#contest-grid .dday--soon').length;
+    }
+
     window.refreshBoardFilters = () => {
+      updateContestCounts();
       filterContestCards();
       filterExamCards();
       filterInfoCards();
     };
+  </script>
+  <script type="module">
+    import { applyDeadline } from './school-time.js';
+
+    document.querySelectorAll('#contest-grid .card[data-deadline]').forEach((card) => {
+      applyDeadline(card, card.querySelector('.dday'), card.dataset.deadline);
+    });
+    window.refreshBoardFilters();
   </script>
   <script type="module" src="./supabase-listings.js"></script>
 </body>

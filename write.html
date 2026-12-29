@@ -241,7 +241,8 @@
   </footer>
 
   <script>
-    const today = new Date().toISOString().split('T')[0];
+    // 한국 시간(UTC+9) 기준 오늘 날짜, YYYY-MM-DD
+    const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
     document.getElementById('f-c-deadline').min = today;
 
     const boardOptions = document.querySelectorAll('.board-option');
@@ -487,7 +488,7 @@
 
     function makePayload(form) {
       const board = form.dataset.boardForm;
-      const created = new Date().toLocaleDateString('ko-KR');
+      const created = new Date().toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul' });
       if (board === 'contests') {
         const sourceUrl = document.getElementById('f-c-source').value.trim();
         return {
