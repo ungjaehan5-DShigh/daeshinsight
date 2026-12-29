@@ -59,14 +59,14 @@ function addContestCard(row) {
   if (isClosed) card.classList.add('card--closed');
   card.dataset.category = categoryCode;
   const host = makeElement('p', 'card__host', payload.host || '주최 미기재');
+  const author = makeElement('p', 'card__author', `작성자 ${row.author_nickname || '학생'}`);
   const ddayNode = ddayEl;
-  const cardTitle = card.querySelector('.card__title');
   const separator = makeElement('div', 'card__divider');
   const metaRow = makeElement('div', 'card__meta');
   const capacity = makeElement('span', 'card__cap', payload.capacity || '모집 인원 미기재');
   const date = makeElement('span', 'card__date', deadline ? `${deadline} 마감` : '마감일 미기재');
   metaRow.append(capacity, date);
-  card.append(host, separator, metaRow);
+  card.append(host, author, separator, metaRow);
   ddayNode.textContent = dday;
   const activeFilter = document.querySelector('#panel-contests .filter--active')?.dataset.filter || 'all';
   if (activeFilter !== 'all' && activeFilter !== categoryCode) cardLink.style.display = 'none';
@@ -88,6 +88,7 @@ function addExamCard(row) {
   card.dataset.scope = scopeCode;
   card.dataset.type = contentType;
   const host = makeElement('p', 'card__host', `${payload.grade || '학년 미기재'} · ${scope || '시험 범위 미기재'}`);
+  const author = makeElement('p', 'card__author', `작성자 ${row.author_nickname || '학생'}`);
   const divider = makeElement('div', 'card__divider');
   const metaRow = makeElement('div', 'card__meta');
   const contentCount = Array.isArray(payload.content) ? payload.content.length : 0;
@@ -95,7 +96,7 @@ function addExamCard(row) {
   const cap = makeElement('span', 'card__cap', capText);
   const date = makeElement('span', 'card__date', payload.date || new Date(row.created_at).toLocaleDateString('ko-KR'));
   metaRow.append(cap, date);
-  card.append(host, divider, metaRow);
+  card.append(host, author, divider, metaRow);
   const filters = {};
   document.querySelectorAll('#exam-filters .select').forEach((select) => (filters[select.dataset.dim] = select.value));
   const matches = Object.keys(filters).every((dimension) => filters[dimension] === 'all' || card.dataset[dimension] === filters[dimension]);
@@ -111,12 +112,13 @@ function addInfoCard(row) {
   const href = `post-detail.html?board=info&id=${encodeURIComponent(row.id)}`;
   const { card } = appendCardFrame(grid, row, category, '', href);
   card.dataset.category = categoryCode;
+  const author = makeElement('p', 'card__author', `작성자 ${row.author_nickname || '학생'}`);
   const divider = makeElement('div', 'card__divider');
   const meta = makeElement('div', 'card__meta');
   const source = makeElement('span', 'card__date', payload.source ? `출처 ${payload.source}` : '출처 없음');
   const date = makeElement('span', 'card__date', payload.date || new Date(row.created_at).toLocaleDateString('ko-KR'));
   meta.append(source, date);
-  card.append(divider, meta);
+  card.append(author, divider, meta);
   const activeFilter = document.querySelector('#info-filters .filter--active')?.dataset.filter || 'all';
   if (activeFilter !== 'all' && activeFilter !== categoryCode) card.parentElement.style.display = 'none';
 }
@@ -127,12 +129,20 @@ try {
 
   const { data: posts, error } = await supabase
     .from('board_posts')
-    .select('id, board, status, payload, created_at')
+    .select('id, board, status, author_id, payload, created_at')
     .eq('status', 'approved')
     .order('created_at', { ascending: false });
   if (error) throw error;
 
+  const authorIds = [...new Set((posts || []).map((post) => post.author_id))];
+  const { data: profiles, error: profilesError } = authorIds.length
+    ? await supabase.from('board_profiles').select('user_id, nickname').in('user_id', authorIds)
+    : { data: [], error: null };
+  if (profilesError) throw profilesError;
+  const nicknames = new Map((profiles || []).map((profile) => [profile.user_id, profile.nickname]));
+
   (posts || []).forEach((post) => {
+    post.author_nickname = nicknames.get(post.author_id) || '학생';
     if (post.board === 'contest') addContestCard(post);
     else if (post.board === 'exam') addExamCard(post);
     else if (post.board === 'info') addInfoCard(post);
