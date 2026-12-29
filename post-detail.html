@@ -80,6 +80,22 @@
             <ul class="attachment-list" id="attachment-list"></ul>
             <p class="download-status" id="download-status" aria-live="polite"></p>
           </section>
+
+          <section class="comments" id="comments-section" hidden>
+            <h2 class="detail-section-title">댓글 <span class="comments__count" id="comment-count"></span></h2>
+            <ul class="comment-list" id="comment-list"></ul>
+            <p class="comments__empty" id="comment-empty" hidden>아직 댓글이 없습니다. 첫 댓글을 남겨 보세요.</p>
+            <form class="comment-form" id="comment-form" hidden>
+              <label class="field__label" for="comment-body">댓글 쓰기</label>
+              <textarea class="input input--area comment-form__input" id="comment-body" rows="3" maxlength="500" required placeholder="서로 존중하는 댓글을 남겨 주세요."></textarea>
+              <div class="comment-form__actions">
+                <span class="field__help" id="comment-length">0/500</span>
+                <button class="btn btn--primary" id="comment-submit" type="submit">등록</button>
+              </div>
+            </form>
+            <p class="comments__notice" id="comment-nickname" hidden>댓글을 쓰려면 먼저 <a href="profile.html">닉네임을 설정</a>해 주세요.</p>
+            <p class="comments__status" id="comment-status" aria-live="polite"></p>
+          </section>
         </article>
 
         <section class="detail-card detail-not-found" id="not-found" hidden>
@@ -463,6 +479,126 @@
         });
         section.hidden = false;
       }
+
+      if (savedPost && savedPost.status === 'approved') await setupComments();
+    }
+
+    async function setupComments() {
+      const { supabase } = storageApi;
+      const list = document.getElementById('comment-list');
+      const empty = document.getElementById('comment-empty');
+      const count = document.getElementById('comment-count');
+      const form = document.getElementById('comment-form');
+      const input = document.getElementById('comment-body');
+      const lengthLabel = document.getElementById('comment-length');
+      const submit = document.getElementById('comment-submit');
+      const status = document.getElementById('comment-status');
+
+      function showCommentStatus(message, isError = false) {
+        status.textContent = message;
+        status.classList.toggle('comments__status--error', isError);
+      }
+
+      const { data: { session } } = await supabase.auth.getSession();
+      const userId = session?.user?.id;
+      if (!userId) return;
+      document.getElementById('comments-section').hidden = false;
+
+      async function loadComments() {
+        const { data: comments, error } = await supabase
+          .from('board_comments')
+          .select('id, author_id, body, created_at')
+          .eq('post_id', savedPost.id)
+          .order('created_at');
+        if (error) {
+          showCommentStatus('댓글을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.', true);
+          return;
+        }
+        const authorIds = [...new Set(comments.map((comment) => comment.author_id))];
+        const { data: profiles } = authorIds.length
+          ? await supabase.from('board_profiles').select('user_id, nickname').in('user_id', authorIds)
+          : { data: [] };
+        const nicknames = new Map((profiles || []).map((profile) => [profile.user_id, profile.nickname]));
+
+        list.replaceChildren(...comments.map((comment) => {
+          const item = document.createElement('li');
+          const head = document.createElement('div');
+          const author = document.createElement('span');
+          const time = document.createElement('time');
+          const body = document.createElement('p');
+          item.className = 'comment';
+          head.className = 'comment__head';
+          author.className = 'comment__author';
+          author.textContent = nicknames.get(comment.author_id) || '학생';
+          time.className = 'comment__time';
+          time.dateTime = comment.created_at;
+          time.textContent = new Date(comment.created_at).toLocaleString('ko-KR', { dateStyle: 'medium', timeStyle: 'short' });
+          body.className = 'comment__body';
+          body.textContent = comment.body;
+          head.append(author, time);
+          if (comment.author_id === userId) {
+            const remove = document.createElement('button');
+            remove.className = 'comment__delete';
+            remove.type = 'button';
+            remove.textContent = '삭제';
+            remove.addEventListener('click', async () => {
+              if (!window.confirm('이 댓글을 삭제할까요?')) return;
+              remove.disabled = true;
+              const { error: deleteError } = await supabase.from('board_comments').delete().eq('id', comment.id);
+              if (deleteError) {
+                remove.disabled = false;
+                showCommentStatus('댓글을 삭제하지 못했습니다. 다시 시도해 주세요.', true);
+                return;
+              }
+              showCommentStatus('댓글을 삭제했습니다.');
+              await loadComments();
+            });
+            head.appendChild(remove);
+          }
+          item.append(head, body);
+          return item;
+        }));
+        count.textContent = comments.length;
+        empty.hidden = comments.length > 0;
+      }
+
+      input.addEventListener('input', () => {
+        lengthLabel.textContent = `${input.value.length}/500`;
+      });
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const body = input.value.trim();
+        if (!body) {
+          showCommentStatus('댓글 내용을 입력해 주세요.', true);
+          input.focus();
+          return;
+        }
+        submit.disabled = true;
+        const { error } = await supabase
+          .from('board_comments')
+          .insert({ post_id: savedPost.id, author_id: userId, body });
+        submit.disabled = false;
+        if (error) {
+          showCommentStatus(error.message?.includes('COMMENT_RATE_LIMIT')
+            ? '댓글을 너무 빠르게 쓰고 있습니다. 1분 뒤에 다시 시도해 주세요.'
+            : '댓글을 등록하지 못했습니다. 로그인 상태를 확인한 뒤 다시 시도해 주세요.', true);
+          return;
+        }
+        input.value = '';
+        lengthLabel.textContent = '0/500';
+        showCommentStatus('댓글을 등록했습니다.');
+        await loadComments();
+      });
+
+      const { data: myProfile } = await supabase
+        .from('board_profiles')
+        .select('nickname')
+        .eq('user_id', userId)
+        .maybeSingle();
+      form.hidden = !myProfile?.nickname;
+      document.getElementById('comment-nickname').hidden = Boolean(myProfile?.nickname);
+      await loadComments();
     }
   </script>
 </body>
