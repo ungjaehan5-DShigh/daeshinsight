@@ -13,6 +13,12 @@ Supabase Dashboard → **Authentication → URL Configuration**에서 다음을 
 
 `login.html`은 `@dshs.kr` 메일에 OTP/매직 링크를 보냅니다. 브라우저와 RLS 양쪽에서 이 도메인을 확인합니다. Supabase 클라이언트는 공개용 Publishable Key만 사용합니다.
 
+### 메일 발신 서버 (필수)
+
+이 새 프로젝트에는 아직 Custom SMTP가 설정되어 있지 않습니다. Supabase 기본 메일 발신기는 프로젝트 팀에 등록된 이메일만 대상으로 하고, 현재 한도는 프로젝트당 시간당 2통입니다. 따라서 일반 학생의 `@dshs.kr` 주소에는 로그인 메일이 오지 않을 수 있습니다.
+
+Supabase Dashboard → **Authentication → SMTP Settings**에서 학교가 제공하는 SMTP 또는 Resend 같은 발신 서비스의 Host, Port, Username, Password, 발신 주소와 이름을 설정하세요. `dshs.kr`에서 보내려면 해당 발신 서비스에서 도메인 인증(DKIM/SPF)이 필요할 수 있습니다. SMTP 비밀번호나 API 키는 채팅·저장소에 넣지 말고 Dashboard의 비밀 설정란에 직접 입력하세요.
+
 ## 첨부파일 보안 및 저장
 
 - 비공개 버킷: `school-board-attachments`
