@@ -25,6 +25,7 @@
       </nav>
       <div class="topnav__actions">
         <a class="text-link" href="login.html?returnTo=index.html">로그인</a>
+        <a class="text-link" href="profile.html?returnTo=index.html">닉네임</a>
         <a class="btn btn--primary" href="write.html">글쓰기</a>
       </div>
     </div>
@@ -280,6 +281,7 @@
     const id = params.get('id');
     let post = posts[board] && posts[board][id];
     let savedPost = null;
+    let savedNickname = '';
     let savedAttachments = [];
     let storageApi = null;
     const navLinks = document.querySelectorAll('[data-section]');
@@ -289,12 +291,18 @@
         storageApi = await import('./supabase-client.js');
         const { data, error } = await storageApi.supabase
           .from('board_posts')
-          .select('id, board, status, payload')
+          .select('id, board, status, author_id, payload')
           .eq('id', id)
           .maybeSingle();
         if (!error && data && data.board === board) {
           savedPost = data;
           post = { ...data.payload, status: data.status };
+          const { data: profile } = await storageApi.supabase
+            .from('board_profiles')
+            .select('nickname')
+            .eq('user_id', data.author_id)
+            .maybeSingle();
+          savedNickname = profile?.nickname || '학생';
           const { data: attachmentData, error: attachmentError } = await storageApi.supabase
             .from('board_post_attachments')
             .select('id, file_name, content_type, size_bytes, object_path')
@@ -392,6 +400,8 @@
         appendParagraphs(document.getElementById('regular-content'), post.content);
         document.getElementById('content-section').hidden = false;
       }
+
+      if (savedPost) appendMeta(`작성자 · ${savedNickname}`);
 
       if (post.source || post.sourceUrl) {
         const panel = document.getElementById('source-panel');
