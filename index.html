@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>대회 모집 게시판</title>
+  <title>학생 게시판 · 대회 모집</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -19,14 +19,14 @@
 <body>
   <header class="topnav">
     <div class="topnav__inner">
-      <a class="wordmark" href="#">
+      <a class="wordmark" href="index.html">
         <span class="wordmark__dot" aria-hidden="true"></span>
-        대회 모집
+        학생 게시판
       </a>
       <nav class="topnav__menu" aria-label="주 메뉴">
-        <a class="topnav__link topnav__link--active" href="#">모집글</a>
-        <a class="topnav__link" href="#">내 글</a>
-        <a class="topnav__link" href="#">승인 대기</a>
+        <a class="topnav__link topnav__link--active" data-tab="contests" href="#contests" role="tab" aria-selected="true">대회 모집</a>
+        <a class="topnav__link" data-tab="exams" href="#exams" role="tab" aria-selected="false">내신 대비</a>
+        <a class="topnav__link" data-tab="info" href="#info" role="tab" aria-selected="false">정보글</a>
       </nav>
       <div class="topnav__actions">
         <a class="text-link" href="#">로그인</a>
@@ -36,148 +36,464 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="hero__inner">
-        <h1 class="hero__title">지금 모집 중인 대회</h1>
-        <p class="hero__sub">
-          관리자 승인을 거친 모집글만 공개됩니다. 마감일과 모집 인원을 확인하고 신청하세요.
-        </p>
-        <p class="hero__count">
-          <span class="hero__count-strong">5</span>개 대회 모집 중
-          <span class="hero__count-divider" aria-hidden="true"></span>
-          2개 마감 임박
-        </p>
-      </div>
+    <section class="tab-panel tab-panel--active" id="panel-contests">
+      <section class="hero">
+        <div class="hero__inner">
+          <h1 class="hero__title">지금 모집 중인 대회</h1>
+          <p class="hero__sub">
+            관리자 승인을 거친 모집글만 공개됩니다. 마감일과 모집 인원을 확인하고 신청하세요.
+          </p>
+          <p class="hero__count">
+            <span class="hero__count-strong">5</span>개 대회 모집 중
+            <span class="hero__count-divider" aria-hidden="true"></span>
+            2개 마감 임박
+          </p>
+        </div>
+      </section>
+
+      <section class="list">
+        <div class="list__inner">
+          <div class="filters" role="tablist" aria-label="분야 필터">
+            <button class="filter filter--active" role="tab" aria-selected="true" data-filter="all">전체</button>
+            <button class="filter" role="tab" aria-selected="false" data-filter="it">정보·IT</button>
+            <button class="filter" role="tab" aria-selected="false" data-filter="science">과학</button>
+            <button class="filter" role="tab" aria-selected="false" data-filter="humanities">인문·사회</button>
+            <button class="filter" role="tab" aria-selected="false" data-filter="art">예술</button>
+            <button class="filter" role="tab" aria-selected="false" data-filter="math">수학</button>
+            <button class="filter" role="tab" aria-selected="false" data-filter="business">경영·경제</button>
+          </div>
+
+          <div class="grid">
+            <article class="card" data-category="it">
+              <div class="card__top">
+                <span class="badge">정보·IT</span>
+                <span class="dday">D-12</span>
+              </div>
+              <h3 class="card__title">제19회 전국고등학생 프로그래밍 경진대회</h3>
+              <p class="card__host">정보과학교사협회 주최</p>
+              <div class="card__divider"></div>
+              <div class="card__meta">
+                <span class="card__cap"><strong>4</strong>명 모집</span>
+                <span class="card__date">01.06 마감</span>
+              </div>
+            </article>
+
+            <article class="card" data-category="science">
+              <div class="card__top">
+                <span class="badge">과학</span>
+                <span class="dday dday--soon">D-5</span>
+              </div>
+              <h3 class="card__title">2026 전국 학생 과학탐구 발표대회</h3>
+              <p class="card__host">한국과학창의재단 주최</p>
+              <div class="card__divider"></div>
+              <div class="card__meta">
+                <span class="card__cap"><strong>3</strong>명 모집</span>
+                <span class="card__date">12.30 마감</span>
+              </div>
+            </article>
+
+            <article class="card" data-category="business">
+              <div class="card__top">
+                <span class="badge">경영·경제</span>
+                <span class="dday dday--urgent">D-2</span>
+              </div>
+              <h3 class="card__title">제10회 청소년 비즈니스 아이디어 경진대회</h3>
+              <p class="card__host">전국경제교사연합회 주최</p>
+              <div class="card__divider"></div>
+              <div class="card__meta">
+                <span class="card__cap"><strong>5</strong>명 모집</span>
+                <span class="card__date">12.27 마감</span>
+              </div>
+            </article>
+
+            <article class="card" data-category="humanities">
+              <div class="card__top">
+                <span class="badge">인문·사회</span>
+                <span class="dday">D-8</span>
+              </div>
+              <h3 class="card__title">전국 고등학생 토론 대회</h3>
+              <p class="card__host">한국토론교육협의회 주최</p>
+              <div class="card__divider"></div>
+              <div class="card__meta">
+                <span class="card__cap"><strong>3</strong>명 모집</span>
+                <span class="card__date">01.02 마감</span>
+              </div>
+            </article>
+
+            <article class="card card--closed" data-category="art">
+              <div class="card__top">
+                <span class="badge">예술</span>
+                <span class="dday dday--closed">모집 마감</span>
+              </div>
+              <h3 class="card__title">2026 학생 예술 창작 대전</h3>
+              <p class="card__host">예술교육진흥원 주최</p>
+              <div class="card__divider"></div>
+              <div class="card__meta">
+                <span class="card__cap"><strong>2</strong>명 모집</span>
+                <span class="card__date">12.22 마감</span>
+              </div>
+            </article>
+
+            <article class="card" data-category="math">
+              <div class="card__top">
+                <span class="badge">수학</span>
+                <span class="dday">D-20</span>
+              </div>
+              <h3 class="card__title">제15회 전국학생 수학 올림피아드</h3>
+              <p class="card__host">대한수학회 주최</p>
+              <div class="card__divider"></div>
+              <div class="card__meta">
+                <span class="card__cap"><strong>6</strong>명 모집</span>
+                <span class="card__date">01.14 마감</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
     </section>
 
-    <section class="list">
-      <div class="list__inner">
-        <div class="filters" role="tablist" aria-label="분야 필터">
-          <button class="filter filter--active" role="tab" aria-selected="true" data-filter="all">전체</button>
-          <button class="filter" role="tab" aria-selected="false" data-filter="it">정보·IT</button>
-          <button class="filter" role="tab" aria-selected="false" data-filter="science">과학</button>
-          <button class="filter" role="tab" aria-selected="false" data-filter="humanities">인문·사회</button>
-          <button class="filter" role="tab" aria-selected="false" data-filter="art">예술</button>
-          <button class="filter" role="tab" aria-selected="false" data-filter="math">수학</button>
-          <button class="filter" role="tab" aria-selected="false" data-filter="business">경영·경제</button>
+    <section class="tab-panel" id="panel-exams" hidden>
+      <section class="hero">
+        <div class="hero__inner">
+          <h1 class="hero__title">내신 대비 자료</h1>
+          <p class="hero__sub">
+            과목·학년·시험 범위·자료 종류로 찾아 보세요. 직접 만든 문제는 정답과 풀이를 접어 둡니다.
+          </p>
         </div>
+      </section>
 
-        <div class="grid">
-          <article class="card" data-category="it">
-            <div class="card__top">
-              <span class="badge">정보·IT</span>
-              <span class="dday">D-12</span>
+      <section class="list">
+        <div class="list__inner">
+          <div class="filter-bar" id="exam-filters">
+            <div class="filter-group">
+              <label class="filter-group__label" for="f-subject">과목</label>
+              <select class="select" id="f-subject" data-dim="subject">
+                <option value="all">전체</option>
+                <option value="math">수학</option>
+                <option value="eng">영어</option>
+                <option value="kor">국어</option>
+                <option value="soc">사회</option>
+                <option value="sci">과학</option>
+              </select>
             </div>
-            <h3 class="card__title">제19회 전국고등학생 프로그래밍 경진대회</h3>
-            <p class="card__host">정보과학교사협회 주최</p>
-            <div class="card__divider"></div>
-            <div class="card__meta">
-              <span class="card__cap"><strong>4</strong>명 모집</span>
-              <span class="card__date">01.06 마감</span>
+            <div class="filter-group">
+              <label class="filter-group__label" for="f-grade">학년</label>
+              <select class="select" id="f-grade" data-dim="grade">
+                <option value="all">전체</option>
+                <option value="g1">1학년</option>
+                <option value="g2">2학년</option>
+                <option value="g3">3학년</option>
+              </select>
             </div>
-          </article>
+            <div class="filter-group">
+              <label class="filter-group__label" for="f-scope">시험 범위</label>
+              <select class="select" id="f-scope" data-dim="scope">
+                <option value="all">전체</option>
+                <option value="mid">중간고사</option>
+                <option value="final">기말고사</option>
+                <option value="mock">모의고사</option>
+                <option value="etc">기타</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label class="filter-group__label" for="f-type">자료 종류</label>
+              <select class="select" id="f-type" data-dim="type">
+                <option value="all">전체</option>
+                <option value="problem">직접 만든 문제</option>
+                <option value="notes">요약 노트</option>
+                <option value="method">공부법</option>
+                <option value="pastexam">공개 기출 링크</option>
+              </select>
+            </div>
+          </div>
 
-          <article class="card" data-category="science">
-            <div class="card__top">
-              <span class="badge">과학</span>
-              <span class="dday dday--soon">D-5</span>
-            </div>
-            <h3 class="card__title">2026 전국 학생 과학탐구 발표대회</h3>
-            <p class="card__host">한국과학창의재단 주최</p>
-            <div class="card__divider"></div>
-            <div class="card__meta">
-              <span class="card__cap"><strong>3</strong>명 모집</span>
-              <span class="card__date">12.30 마감</span>
-            </div>
-          </article>
+          <div class="grid" id="exam-grid">
+            <a class="card-link" href="exam-detail.html">
+              <article class="card" data-subject="math" data-grade="g2" data-scope="mid" data-type="problem">
+                <div class="card__top">
+                  <span class="badge">수학</span>
+                  <span class="card__tag">직접 만든 문제</span>
+                </div>
+                <h3 class="card__title">미적분 도함수 연습문제 5제</h3>
+                <p class="card__host">2학년 · 중간고사 범위</p>
+                <div class="card__divider"></div>
+                <div class="card__meta">
+                  <span class="card__cap"><strong>5</strong>문제</span>
+                  <span class="card__date">12.18 작성</span>
+                </div>
+              </article>
+            </a>
 
-          <article class="card" data-category="business">
-            <div class="card__top">
-              <span class="badge">경영·경제</span>
-              <span class="dday dday--urgent">D-2</span>
-            </div>
-            <h3 class="card__title">제10회 청소년 비즈니스 아이디어 경진대회</h3>
-            <p class="card__host">전국경제교사연합회 주최</p>
-            <div class="card__divider"></div>
-            <div class="card__meta">
-              <span class="card__cap"><strong>5</strong>명 모집</span>
-              <span class="card__date">12.27 마감</span>
-            </div>
-          </article>
+            <a class="card-link" href="exam-detail.html">
+              <article class="card" data-subject="eng" data-grade="g3" data-scope="mock" data-type="notes">
+                <div class="card__top">
+                  <span class="badge">영어</span>
+                  <span class="card__tag">요약 노트</span>
+                </div>
+                <h3 class="card__title">수능 어휘 100선 정리</h3>
+                <p class="card__host">3학년 · 모의고사 대비</p>
+                <div class="card__divider"></div>
+                <div class="card__meta">
+                  <span class="card__cap"><strong>1</strong>자료</span>
+                  <span class="card__date">12.15 작성</span>
+                </div>
+              </article>
+            </a>
 
-          <article class="card" data-category="humanities">
-            <div class="card__top">
-              <span class="badge">인문·사회</span>
-              <span class="dday">D-8</span>
-            </div>
-            <h3 class="card__title">전국 고등학생 토론 대회</h3>
-            <p class="card__host">한국토론교육협의회 주최</p>
-            <div class="card__divider"></div>
-            <div class="card__meta">
-              <span class="card__cap"><strong>3</strong>명 모집</span>
-              <span class="card__date">01.02 마감</span>
-            </div>
-          </article>
+            <a class="card-link" href="exam-detail.html">
+              <article class="card" data-subject="kor" data-grade="g1" data-scope="final" data-type="method">
+                <div class="card__top">
+                  <span class="badge">국어</span>
+                  <span class="card__tag">공부법</span>
+                </div>
+                <h3 class="card__title">문학 작품 암기 공부법</h3>
+                <p class="card__host">1학년 · 기말고사 범위</p>
+                <div class="card__divider"></div>
+                <div class="card__meta">
+                  <span class="card__cap">공부법</span>
+                  <span class="card__date">12.10 작성</span>
+                </div>
+              </article>
+            </a>
 
-          <article class="card card--closed" data-category="art">
-            <div class="card__top">
-              <span class="badge">예술</span>
-              <span class="dday dday--closed">모집 마감</span>
-            </div>
-            <h3 class="card__title">2026 학생 예술 창작 대전</h3>
-            <p class="card__host">예술교육진흥원 주최</p>
-            <div class="card__divider"></div>
-            <div class="card__meta">
-              <span class="card__cap"><strong>2</strong>명 모집</span>
-              <span class="card__date">12.22 마감</span>
-            </div>
-          </article>
+            <a class="card-link" href="exam-detail.html">
+              <article class="card" data-subject="sci" data-grade="g2" data-scope="mid" data-type="notes">
+                <div class="card__top">
+                  <span class="badge">과학</span>
+                  <span class="card__tag">요약 노트</span>
+                </div>
+                <h3 class="card__title">물리I 핵심 개념 한 장 정리</h3>
+                <p class="card__host">2학년 · 중간고사 범위</p>
+                <div class="card__divider"></div>
+                <div class="card__meta">
+                  <span class="card__cap"><strong>1</strong>자료</span>
+                  <span class="card__date">12.05 작성</span>
+                </div>
+              </article>
+            </a>
 
-          <article class="card" data-category="math">
-            <div class="card__top">
-              <span class="badge">수학</span>
-              <span class="dday">D-20</span>
-            </div>
-            <h3 class="card__title">제15회 전국학생 수학 올림피아드</h3>
-            <p class="card__host">대한수학회 주최</p>
-            <div class="card__divider"></div>
-            <div class="card__meta">
-              <span class="card__cap"><strong>6</strong>명 모집</span>
-              <span class="card__date">01.14 마감</span>
-            </div>
-          </article>
+            <a class="card-link" href="exam-detail.html">
+              <article class="card" data-subject="math" data-grade="g3" data-scope="mock" data-type="pastexam">
+                <div class="card__top">
+                  <span class="badge">수학</span>
+                  <span class="card__tag">공개 기출 링크</span>
+                </div>
+                <h3 class="card__title">2025학년도 9월 모의고사 링크</h3>
+                <p class="card__host">3학년 · 모의고사 대비</p>
+                <div class="card__divider"></div>
+                <div class="card__meta">
+                  <span class="card__cap">외부 링크</span>
+                  <span class="card__date">11.30 작성</span>
+                </div>
+              </article>
+            </a>
+
+            <a class="card-link" href="exam-detail.html">
+              <article class="card" data-subject="soc" data-grade="g1" data-scope="mid" data-type="problem">
+                <div class="card__top">
+                  <span class="badge">사회</span>
+                  <span class="card__tag">직접 만든 문제</span>
+                </div>
+                <h3 class="card__title">한국사 근대편 문제 10제</h3>
+                <p class="card__host">1학년 · 중간고사 범위</p>
+                <div class="card__divider"></div>
+                <div class="card__meta">
+                  <span class="card__cap"><strong>10</strong>문제</span>
+                  <span class="card__date">11.25 작성</span>
+                </div>
+              </article>
+            </a>
+          </div>
         </div>
-      </div>
+      </section>
+    </section>
+
+    <section class="tab-panel" id="panel-info" hidden>
+      <section class="hero">
+        <div class="hero__inner">
+          <h1 class="hero__title">정보글</h1>
+          <p class="hero__sub">
+            행사, 진로·진학, 학교생활, 추천 자료를 다룹니다. 관리자 승인 후 공개됩니다.
+          </p>
+        </div>
+      </section>
+
+      <section class="list">
+        <div class="list__inner">
+          <div class="filters" role="tablist" aria-label="분류 필터" id="info-filters">
+            <button class="filter filter--active" role="tab" aria-selected="true" data-filter="all">전체</button>
+            <button class="filter" role="tab" aria-selected="false" data-filter="event">행사</button>
+            <button class="filter" role="tab" aria-selected="false" data-filter="career">진로·진학</button>
+            <button class="filter" role="tab" aria-selected="false" data-filter="school">학교생활</button>
+            <button class="filter" role="tab" aria-selected="false" data-filter="recommend">추천 자료</button>
+          </div>
+
+          <div class="grid" id="info-grid">
+            <a class="card-link" href="info-detail.html">
+              <article class="card" data-category="event">
+                <div class="card__top"><span class="badge">행사</span></div>
+                <h3 class="card__title">2026 신입생 환영회 안내</h3>
+                <div class="card__divider"></div>
+                <div class="card__meta">
+                  <span class="card__date">출처 학생회</span>
+                  <span class="card__date">12.20 작성</span>
+                </div>
+              </article>
+            </a>
+
+            <a class="card-link" href="info-detail.html">
+              <article class="card" data-category="career">
+                <div class="card__top"><span class="badge">진로·진학</span></div>
+                <h3 class="card__title">2026학년도 대학 입시 변화 정리</h3>
+                <div class="card__divider"></div>
+                <div class="card__meta">
+                  <span class="card__date">출처 진로진학상담부</span>
+                  <span class="card__date">12.14 작성</span>
+                </div>
+              </article>
+            </a>
+
+            <a class="card-link" href="info-detail.html">
+              <article class="card" data-category="school">
+                <div class="card__top"><span class="badge">학교생활</span></div>
+                <h3 class="card__title">동아리 기획서 작성 가이드</h3>
+                <div class="card__divider"></div>
+                <div class="card__meta">
+                  <span class="card__date">출처 학생회 동아리부</span>
+                  <span class="card__date">12.08 작성</span>
+                </div>
+              </article>
+            </a>
+
+            <a class="card-link" href="info-detail.html">
+              <article class="card" data-category="recommend">
+                <div class="card__top"><span class="badge">추천 자료</span></div>
+                <h3 class="card__title">수학 미적분 개념 영상 추천</h3>
+                <div class="card__divider"></div>
+                <div class="card__meta">
+                  <span class="card__date">출처 수학 교과반</span>
+                  <span class="card__date">12.01 작성</span>
+                </div>
+              </article>
+            </a>
+
+            <a class="card-link" href="info-detail.html">
+              <article class="card" data-category="event">
+                <div class="card__top"><span class="badge">행사</span></div>
+                <h3 class="card__title">체육대회 사진 모음</h3>
+                <div class="card__divider"></div>
+                <div class="card__meta">
+                  <span class="card__date">출처 사진반</span>
+                  <span class="card__date">11.28 작성</span>
+                </div>
+              </article>
+            </a>
+
+            <a class="card-link" href="info-detail.html">
+              <article class="card" data-category="recommend">
+                <div class="card__top"><span class="badge">추천 자료</span></div>
+                <h3 class="card__title">영어 독해 연습 사이트 추천</h3>
+                <div class="card__divider"></div>
+                <div class="card__meta">
+                  <span class="card__date">출처 영어 독서 동아리</span>
+                  <span class="card__date">11.22 작성</span>
+                </div>
+              </article>
+            </a>
+          </div>
+        </div>
+      </section>
     </section>
   </main>
 
   <footer class="footer">
     <div class="footer__inner">
-      <p class="footer__brand">대회 모집 게시판</p>
+      <p class="footer__brand">학생 게시판</p>
       <p class="footer__note">우리 학교 학생 전용 · 관리자 승인 후 게시</p>
     </div>
   </footer>
 
   <script>
-    const filters = document.querySelectorAll('.filter');
-    const cards = document.querySelectorAll('.card');
+    const sectionTabs = document.querySelectorAll('.topnav__link[data-tab]');
+    const panels = document.querySelectorAll('.tab-panel');
+    const validTabs = ['contests', 'exams', 'info'];
 
-    filters.forEach((btn) => {
+    function switchTab(target) {
+      sectionTabs.forEach((t) => {
+        const active = t.dataset.tab === target;
+        t.classList.toggle('topnav__link--active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      panels.forEach((p) => {
+        const active = p.id === 'panel-' + target;
+        p.classList.toggle('tab-panel--active', active);
+        p.hidden = !active;
+      });
+      if (location.hash !== '#' + target) {
+        history.replaceState(null, '', '#' + target);
+      }
+      window.scrollTo(0, 0);
+    }
+
+    sectionTabs.forEach((tab) => {
+      tab.addEventListener('click', (e) => {
+        e.preventDefault();
+        switchTab(tab.dataset.tab);
+      });
+    });
+
+    const initial = location.hash.replace('#', '');
+    switchTab(validTabs.includes(initial) ? initial : 'contests');
+
+    const contestFilters = document.querySelectorAll('#panel-contests .filter');
+    const contestCards = document.querySelectorAll('#panel-contests .card');
+    contestFilters.forEach((btn) => {
       btn.addEventListener('click', () => {
-        filters.forEach((f) => {
+        contestFilters.forEach((f) => {
           f.classList.remove('filter--active');
           f.setAttribute('aria-selected', 'false');
         });
         btn.classList.add('filter--active');
         btn.setAttribute('aria-selected', 'true');
-
         const cat = btn.dataset.filter;
-        cards.forEach((card) => {
-          const show = cat === 'all' || card.dataset.category === cat;
-          card.style.display = show ? '' : 'none';
+        contestCards.forEach((card) => {
+          card.parentElement.style.display =
+            cat === 'all' || card.dataset.category === cat ? '' : 'none';
         });
       });
     });
+
+    const infoFilters = document.querySelectorAll('#info-filters .filter');
+    const infoCards = document.querySelectorAll('#info-grid .card');
+    infoFilters.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        infoFilters.forEach((f) => {
+          f.classList.remove('filter--active');
+          f.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('filter--active');
+        btn.setAttribute('aria-selected', 'true');
+        const cat = btn.dataset.filter;
+        infoCards.forEach((card) => {
+          card.parentElement.style.display =
+            cat === 'all' || card.dataset.category === cat ? '' : 'none';
+        });
+      });
+    });
+
+    const examSelects = document.querySelectorAll('#exam-filters .select');
+    const examCards = document.querySelectorAll('#exam-grid .card');
+    function applyExamFilters() {
+      const dims = {};
+      examSelects.forEach((s) => (dims[s.dataset.dim] = s.value));
+      examCards.forEach((card) => {
+        const match = Object.keys(dims).every(
+          (d) => dims[d] === 'all' || card.dataset[d] === dims[d]
+        );
+        card.parentElement.style.display = match ? '' : 'none';
+      });
+    }
+    examSelects.forEach((s) => s.addEventListener('change', applyExamFilters));
   </script>
 </body>
 </html>

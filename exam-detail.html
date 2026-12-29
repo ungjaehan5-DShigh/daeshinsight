@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>미적분 도함수 연습문제 5제 · 학생 게시판</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Nanum+Myeongjo:wght@400;700&family=Inter:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topnav">
+    <div class="topnav__inner">
+      <a class="wordmark" href="index.html">
+        <span class="wordmark__dot" aria-hidden="true"></span>
+        학생 게시판
+      </a>
+      <nav class="topnav__menu" aria-label="주 메뉴">
+        <a class="topnav__link" href="index.html#contests">대회 모집</a>
+        <a class="topnav__link topnav__link--active" href="index.html#exams">내신 대비</a>
+        <a class="topnav__link" href="index.html#info">정보글</a>
+      </nav>
+      <div class="topnav__actions">
+        <a class="text-link" href="#">로그인</a>
+        <a class="btn btn--primary" href="write.html">글쓰기</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="form-hero">
+      <div class="form-hero__inner">
+        <a class="back-link" href="index.html#exams">← 내신 대비 목록</a>
+      </div>
+    </section>
+
+    <section class="detail">
+      <div class="detail__inner">
+        <div class="detail__badges">
+          <span class="badge">수학</span>
+          <span class="badge">직접 만든 문제</span>
+        </div>
+        <h1 class="detail__title">미적분 도함수 연습문제 5제</h1>
+        <div class="detail__meta">
+          <span class="detail__meta-item">2학년</span>
+          <span class="detail__meta-divider" aria-hidden="true"></span>
+          <span class="detail__meta-item">중간고사 범위</span>
+          <span class="detail__meta-divider" aria-hidden="true"></span>
+          <span class="detail__meta-item">12.18 작성</span>
+        </div>
+
+        <div class="check-field" style="margin-top: var(--s-lg)">
+          <input type="checkbox" id="share-check" checked disabled />
+          <label class="check-field__label" for="share-check">
+            직접 만들었거나 공유해도 되는 자료입니다
+          </label>
+        </div>
+
+        <div class="detail__divider"></div>
+
+        <div class="problem">
+          <p class="problem__label">문제</p>
+          <div class="prose">
+            <p><strong>1.</strong> 함수 f(x) = x³ − 3x² + 2 의 도함수 f′(x)를 구하시오.</p>
+            <p><strong>2.</strong> 함수 f(x) = (2x − 1)⁴ 의 도함수를 구하시오.</p>
+            <p><strong>3.</strong> 곡선 y = x² − 4x + 1 위에서 x = 3 인 점에서의 접선의 방정식을 구하시오.</p>
+            <p><strong>4.</strong> 함수 f(x) = sin(2x) 의 도함수를 구하시오.</p>
+            <p><strong>5.</strong> 함수 f(x) = x·ln x 의 도함수를 구하시오.</p>
+          </div>
+        </div>
+
+        <details class="answer">
+          <summary>정답과 풀이 보기</summary>
+          <div class="answer__body">
+            <div>
+              <p class="answer__block-label">정답</p>
+              <p class="answer__text">
+                1. f′(x) = 3x² − 6x<br />
+                2. f′(x) = 8(2x − 1)³<br />
+                3. y = 2x − 8<br />
+                4. f′(x) = 2cos(2x)<br />
+                5. f′(x) = ln x + 1
+              </p>
+            </div>
+            <div>
+              <p class="answer__block-label">풀이</p>
+              <div class="prose answer__solution">
+                <p><strong>1.</strong> 거듭제곱의 미분법 (xⁿ)′ = n·xⁿ⁻¹ 을 항별로 적용한다. f′(x) = 3x² − 6x.</p>
+                <p><strong>2.</strong> 합성함수의 미분법을 쓴다. 겉함수 (□)⁴ 의 도함수는 4(□)³, 속함수 2x − 1 의 도함수는 2 이므로 f′(x) = 4(2x − 1)³·2 = 8(2x − 1)³.</p>
+                <p><strong>3.</strong> f′(x) = 2x − 4 이고 x = 3 일 때 기울기는 2 이다. 점 (3, −2) 를 지나므로 접선은 y + 2 = 2(x − 3), 즉 y = 2x − 8.</p>
+                <p><strong>4.</strong> 합성함수 미분. (sin u)′ = cos u · u′ 이고 u = 2x 이므로 f′(x) = cos(2x)·2 = 2cos(2x).</p>
+                <p><strong>5.</strong> 곱의 미분법 (uv)′ = u′v + uv′ 를 쓴다. u = x, v = ln x 이므로 f′(x) = 1·ln x + x·(1/x) = ln x + 1.</p>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <div class="detail__source">
+          <span>자료 종류 · 직접 만든 문제</span>
+          <span class="detail__meta-divider" aria-hidden="true"></span>
+          <span>작성 · 학생회 학습부</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__brand">학생 게시판</p>
+      <p class="footer__note">우리 학교 학생 전용 · 관리자 승인 후 게시</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>새 모집글 작성 · 대회 모집</title>
+  <title>새 글 작성 · 학생 게시판</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -21,12 +21,12 @@
     <div class="topnav__inner">
       <a class="wordmark" href="index.html">
         <span class="wordmark__dot" aria-hidden="true"></span>
-        대회 모집
+        학생 게시판
       </a>
       <nav class="topnav__menu" aria-label="주 메뉴">
-        <a class="topnav__link" href="index.html">모집글</a>
-        <a class="topnav__link" href="#">내 글</a>
-        <a class="topnav__link" href="#">승인 대기</a>
+        <a class="topnav__link" href="index.html#contests">대회 모집</a>
+        <a class="topnav__link" href="index.html#exams">내신 대비</a>
+        <a class="topnav__link" href="index.html#info">정보글</a>
       </nav>
       <div class="topnav__actions">
         <a class="text-link" href="#">로그인</a>
@@ -38,120 +38,176 @@
   <main>
     <section class="form-hero">
       <div class="form-hero__inner">
-        <a class="back-link" href="index.html">← 모집글 목록</a>
-        <h1 class="form-hero__title">새 모집글 작성</h1>
+        <a class="back-link" href="index.html">← 게시판으로</a>
+        <h1 class="form-hero__title">새 글 작성</h1>
         <p class="form-hero__sub">
-          정해진 양식만 입력할 수 있습니다. 제출 후 관리자 승인 시 공개됩니다.
+          먼저 게시판을 고르면 해당 양식이 나타납니다. 제출 후 관리자 승인 시 공개됩니다.
         </p>
       </div>
     </section>
 
     <section class="form-section">
       <div class="form-section__inner">
-        <form id="postForm" class="post-form" novalidate>
-          <div class="field">
-            <label class="field__label" for="f-title">
-              대회명 <span class="req" aria-hidden="true">*</span>
-            </label>
-            <input
-              class="input"
-              id="f-title"
-              name="title"
-              type="text"
-              placeholder="예: 제19회 전국고등학생 프로그래밍 경진대회"
-              aria-describedby="err-title"
-            />
-            <p class="field__error" id="err-title" aria-live="polite"></p>
+        <div class="write-body" id="write-body">
+          <div class="board-selector" role="tablist" aria-label="게시판 선택">
+            <button class="board-option board-option--active" data-board="contests" type="button" role="tab" aria-selected="true">대회 모집</button>
+            <button class="board-option" data-board="exams" type="button" role="tab" aria-selected="false">내신 대비</button>
+            <button class="board-option" data-board="info" type="button" role="tab" aria-selected="false">정보글</button>
           </div>
 
-          <div class="field-row">
+          <form class="post-form board-form board-form--active" data-board-form="contests" novalidate>
             <div class="field">
-              <label class="field__label" for="f-deadline">
-                마감일 <span class="req" aria-hidden="true">*</span>
-              </label>
-              <input
-                class="input"
-                id="f-deadline"
-                name="deadline"
-                type="date"
-                aria-describedby="err-deadline"
-              />
-              <p class="field__error" id="err-deadline" aria-live="polite"></p>
+              <label class="field__label" for="f-c-title">대회명 <span class="req">*</span></label>
+              <input class="input" id="f-c-title" data-required="true" data-type="text" data-error="대회명을 입력해 주세요." type="text" placeholder="예: 제19회 전국고등학생 프로그래밍 경진대회" />
+              <p class="field__error" aria-live="polite"></p>
             </div>
-
+            <div class="field-row">
+              <div class="field">
+                <label class="field__label" for="f-c-deadline">마감일 <span class="req">*</span></label>
+                <input class="input" id="f-c-deadline" data-required="true" data-type="date" data-error="마감일을 입력해 주세요." type="date" />
+                <p class="field__error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="f-c-capacity">모집 인원 <span class="req">*</span></label>
+                <input class="input" id="f-c-capacity" data-required="true" data-type="number" data-error="모집 인원을 입력해 주세요." type="number" min="1" step="1" placeholder="예: 4" inputmode="numeric" />
+                <p class="field__error" aria-live="polite"></p>
+              </div>
+            </div>
             <div class="field">
-              <label class="field__label" for="f-capacity">
-                모집 인원 <span class="req" aria-hidden="true">*</span>
-              </label>
-              <input
-                class="input"
-                id="f-capacity"
-                name="capacity"
-                type="number"
-                min="1"
-                step="1"
-                placeholder="예: 4"
-                inputmode="numeric"
-                aria-describedby="err-capacity"
-              />
-              <p class="field__error" id="err-capacity" aria-live="polite"></p>
+              <label class="field__label" for="f-c-source">출처 링크 <span class="req">*</span></label>
+              <input class="input" id="f-c-source" data-required="true" data-type="url" data-error="출처 링크를 입력해 주세요." type="url" placeholder="https://example.org/contest" />
+              <p class="field__error" aria-live="polite"></p>
             </div>
-          </div>
+            <div class="field">
+              <label class="field__label" for="f-c-desc">설명 <span class="req">*</span></label>
+              <textarea class="input input--area" id="f-c-desc" data-required="true" data-type="text" data-error="설명을 입력해 주세요." rows="5" placeholder="대회 개요, 모집 역할, 자격 요건 등을 적어 주세요."></textarea>
+              <p class="field__error" aria-live="polite"></p>
+            </div>
+            <div class="form-divider"></div>
+            <div class="form-actions">
+              <button class="btn btn--secondary btn-draft" type="button">임시저장</button>
+              <button class="btn btn--primary" type="submit">제출하기</button>
+            </div>
+            <p class="form-note">제출 시 관리자 승인 대기 상태로 전환됩니다.</p>
+          </form>
 
-          <div class="field">
-            <label class="field__label" for="f-source">
-              출처 링크 <span class="req" aria-hidden="true">*</span>
+          <form class="post-form board-form" data-board-form="exams" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label class="field__label" for="f-e-subject">과목 <span class="req">*</span></label>
+                <select class="select" id="f-e-subject" data-required="true" data-type="select" data-error="과목을 선택해 주세요.">
+                  <option value="">선택</option>
+                  <option value="math">수학</option>
+                  <option value="eng">영어</option>
+                  <option value="kor">국어</option>
+                  <option value="soc">사회</option>
+                  <option value="sci">과학</option>
+                  <option value="etc">기타</option>
+                </select>
+                <p class="field__error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="f-e-grade">학년 <span class="req">*</span></label>
+                <select class="select" id="f-e-grade" data-required="true" data-type="select" data-error="학년을 선택해 주세요.">
+                  <option value="">선택</option>
+                  <option value="g1">1학년</option>
+                  <option value="g2">2학년</option>
+                  <option value="g3">3학년</option>
+                </select>
+                <p class="field__error" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-e-scope">시험 범위 <span class="req">*</span></label>
+              <input class="input" id="f-e-scope" data-required="true" data-type="text" data-error="시험 범위를 입력해 주세요." type="text" placeholder="예: 미적분 II 1~3단원" />
+              <p class="field__error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-e-type">자료 종류 <span class="req">*</span></label>
+              <select class="select" id="f-e-type" data-required="true" data-type="select" data-error="자료 종류를 선택해 주세요.">
+                <option value="">선택</option>
+                <option value="problem">직접 만든 문제</option>
+                <option value="notes">요약 노트</option>
+                <option value="method">공부법</option>
+                <option value="pastexam">공개 기출 링크</option>
+              </select>
+              <p class="field__error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-e-content">내용 <span class="req">*</span></label>
+              <textarea class="input input--area" id="f-e-content" data-required="true" data-type="text" data-error="내용을 입력해 주세요." rows="5" placeholder="문제 본문, 노트 내용, 공부법, 또는 링크 설명을 적어 주세요."></textarea>
+              <p class="field__error" aria-live="polite"></p>
+            </div>
+            <label class="check-field">
+              <input type="checkbox" id="f-e-share" />
+              <span class="check-field__label">직접 만들었거나 공유해도 되는 자료입니다</span>
             </label>
-            <input
-              class="input"
-              id="f-source"
-              name="source"
-              type="url"
-              placeholder="https://example.org/contest"
-              aria-describedby="err-source"
-            />
-            <p class="field__error" id="err-source" aria-live="polite"></p>
-          </div>
+            <div class="conditional" id="ex-conditional">
+              <p class="conditional__hint">직접 만든 문제 — 정답과 풀이도 입력해 주세요</p>
+              <div class="field">
+                <label class="field__label" for="f-e-answer">정답 <span class="req">*</span></label>
+                <textarea class="input input--area" id="f-e-answer" data-required="true" data-type="text" data-error="정답을 입력해 주세요." rows="3" placeholder="문제별 정답을 적어 주세요."></textarea>
+                <p class="field__error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="f-e-solution">풀이 <span class="req">*</span></label>
+                <textarea class="input input--area" id="f-e-solution" data-required="true" data-type="text" data-error="풀이를 입력해 주세요." rows="4" placeholder="문제별 풀이를 적어 주세요."></textarea>
+                <p class="field__error" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="form-divider"></div>
+            <div class="form-actions">
+              <button class="btn btn--secondary btn-draft" type="button">임시저장</button>
+              <button class="btn btn--primary" type="submit">제출하기</button>
+            </div>
+            <p class="form-note">제출 시 관리자 승인 대기 상태로 전환됩니다.</p>
+          </form>
 
-          <div class="field">
-            <label class="field__label" for="f-desc">
-              설명 <span class="req" aria-hidden="true">*</span>
-            </label>
-            <textarea
-              class="input input--area"
-              id="f-desc"
-              name="description"
-              rows="5"
-              placeholder="대회 개요, 모집 역할, 자격 요건 등을 적어 주세요."
-              aria-describedby="err-desc"
-            ></textarea>
-            <p class="field__error" id="err-desc" aria-live="polite"></p>
-          </div>
+          <form class="post-form board-form" data-board-form="info" novalidate>
+            <div class="field">
+              <label class="field__label" for="f-i-category">분류 <span class="req">*</span></label>
+              <select class="select" id="f-i-category" data-required="true" data-type="select" data-error="분류를 선택해 주세요.">
+                <option value="">선택</option>
+                <option value="event">행사</option>
+                <option value="career">진로·진학</option>
+                <option value="school">학교생활</option>
+                <option value="recommend">추천 자료</option>
+              </select>
+              <p class="field__error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-i-title">제목 <span class="req">*</span></label>
+              <input class="input" id="f-i-title" data-required="true" data-type="text" data-error="제목을 입력해 주세요." type="text" placeholder="예: 2026 신입생 환영회 안내" />
+              <p class="field__error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-i-content">내용 <span class="req">*</span></label>
+              <textarea class="input input--area" id="f-i-content" data-required="true" data-type="text" data-error="내용을 입력해 주세요." rows="6" placeholder="안내 내용을 적어 주세요."></textarea>
+              <p class="field__error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-i-source">출처 <span class="req">*</span></label>
+              <input class="input" id="f-i-source" data-required="true" data-type="text" data-error="출처를 입력해 주세요." type="text" placeholder="작성 부서 또는 링크" />
+              <p class="field__error" aria-live="polite"></p>
+            </div>
+            <div class="form-divider"></div>
+            <div class="form-actions">
+              <button class="btn btn--secondary btn-draft" type="button">임시저장</button>
+              <button class="btn btn--primary" type="submit">제출하기</button>
+            </div>
+            <p class="form-note">제출 시 관리자 승인 대기 상태로 전환됩니다.</p>
+          </form>
+        </div>
 
-          <div class="form-divider"></div>
-
-          <div class="form-actions">
-            <button class="btn btn--secondary" type="button" id="btn-draft">
-              임시저장
-            </button>
-            <button class="btn btn--primary" type="submit" id="btn-submit">
-              제출하기
-            </button>
-          </div>
-          <p class="form-note">
-            제출 시 관리자 승인 대기 상태로 전환됩니다.
-          </p>
-
-          <p class="form-toast" id="toast" aria-live="polite" hidden></p>
-        </form>
+        <p class="form-toast" id="toast" aria-live="polite" hidden></p>
 
         <div class="confirm" id="confirm" hidden>
           <h2 class="confirm__title">제출 완료</h2>
           <p class="confirm__body">
-            관리자 승인 대기 상태입니다. 승인 완료 시 모집글 목록에 공개됩니다.
+            관리자 승인 대기 상태입니다. 승인 완료 시 게시판에 공개됩니다.
           </p>
           <div class="confirm__actions">
-            <a class="btn btn--secondary" href="index.html">모집글 목록으로</a>
+            <a class="btn btn--secondary" href="index.html">게시판으로</a>
             <a class="btn btn--primary" href="write.html">새 글 작성</a>
           </div>
         </div>
@@ -161,103 +217,129 @@
 
   <footer class="footer">
     <div class="footer__inner">
-      <p class="footer__brand">대회 모집 게시판</p>
+      <p class="footer__brand">학생 게시판</p>
       <p class="footer__note">우리 학교 학생 전용 · 관리자 승인 후 게시</p>
     </div>
   </footer>
 
   <script>
-    const form = document.getElementById('postForm');
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('f-c-deadline').min = today;
+
+    const boardOptions = document.querySelectorAll('.board-option');
+    const boardForms = document.querySelectorAll('.board-form');
+    const writeBody = document.getElementById('write-body');
     const confirmPanel = document.getElementById('confirm');
     const toast = document.getElementById('toast');
 
-    const today = new Date().toISOString().split('T')[0];
-    document.getElementById('f-deadline').min = today;
+    function switchBoard(board) {
+      boardOptions.forEach((o) => {
+        const active = o.dataset.board === board;
+        o.classList.toggle('board-option--active', active);
+        o.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      boardForms.forEach((f) => {
+        f.classList.toggle('board-form--active', f.dataset.boardForm === board);
+      });
+      writeBody.hidden = false;
+      confirmPanel.hidden = true;
+    }
 
-    const rules = {
-      title: (v) => (v.trim() === '' ? '대회명을 입력해 주세요.' : ''),
-      deadline: (v) => {
-        if (v === '') return '마감일을 입력해 주세요.';
-        if (v < today) return '오늘 이후 날짜를 선택해 주세요.';
-        return '';
-      },
-      capacity: (v) => {
-        if (v === '') return '모집 인원을 입력해 주세요.';
-        if (!/^\d+$/.test(v) || Number(v) < 1)
-          return '1명 이상 입력해 주세요.';
-        return '';
-      },
-      source: (v) => {
-        if (v.trim() === '') return '출처 링크를 입력해 주세요.';
+    boardOptions.forEach((opt) => {
+      opt.addEventListener('click', () => switchBoard(opt.dataset.board));
+    });
+
+    const exType = document.getElementById('f-e-type');
+    const exCond = document.getElementById('ex-conditional');
+    exType.addEventListener('change', () => {
+      exCond.classList.toggle('conditional--open', exType.value === 'problem');
+    });
+
+    function validateField(input) {
+      const val = input.value;
+      const type = input.dataset.type || 'text';
+      const requiredErr = input.dataset.error || '';
+      if (input.dataset.required === 'true') {
+        if (type === 'select') {
+          if (!val) return requiredErr;
+        } else if (val.trim() === '') {
+          return requiredErr;
+        }
+      }
+      if (val.trim() === '') return '';
+      if (type === 'date' && val < today) return '오늘 이후 날짜를 선택해 주세요.';
+      if (type === 'number' && (!/^\d+$/.test(val) || Number(val) < 1))
+        return '1 이상의 정수를 입력해 주세요.';
+      if (type === 'url') {
         try {
-          const u = new URL(v.trim());
+          const u = new URL(val.trim());
           if (!['http:', 'https:'].includes(u.protocol))
             return '올바른 주소를 입력해 주세요.';
         } catch {
           return '올바른 주소를 입력해 주세요.';
         }
-        return '';
-      },
-      description: (v) => (v.trim() === '' ? '설명을 입력해 주세요.' : ''),
-    };
-
-    function idFor(name) {
-      return name === 'description' ? 'desc' : name;
-    }
-
-    function showError(name, msg) {
-      const el = document.getElementById('f-' + idFor(name));
-      const err = document.getElementById('err-' + idFor(name));
-      if (msg) {
-        el.classList.add('input--error');
-        el.setAttribute('aria-invalid', 'true');
-        err.textContent = msg;
-      } else {
-        el.classList.remove('input--error');
-        el.removeAttribute('aria-invalid');
-        err.textContent = '';
       }
-      return msg === '';
+      return '';
     }
 
-    function validateField(name) {
-      const el = document.getElementById('f-' + idFor(name));
-      return showError(name, rules[name](el.value));
+    function showError(input, msg) {
+      const field = input.closest('.field');
+      const err = field ? field.querySelector('.field__error') : null;
+      const isError = !!msg;
+      if (input.classList.contains('select')) {
+        input.classList.toggle('select--error', isError);
+      } else {
+        input.classList.toggle('input--error', isError);
+      }
+      if (isError) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+      if (err) err.textContent = msg;
+      return !isError;
     }
 
-    Object.keys(rules).forEach((name) => {
-      const el = document.getElementById('f-' + idFor(name));
-      el.addEventListener('blur', () => validateField(name));
-      el.addEventListener('input', () => {
-        const err = document.getElementById('err-' + idFor(name));
-        if (err.textContent) validateField(name);
-      });
-    });
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
+    function validateForm(form) {
+      const fields = form.querySelectorAll('[data-required="true"]');
       let allValid = true;
       let firstInvalid = null;
-      Object.keys(rules).forEach((name) => {
-        const ok = validateField(name);
-        if (!ok && !firstInvalid) firstInvalid = name;
-        if (!ok) allValid = false;
+      fields.forEach((input) => {
+        if (input.offsetParent === null) return;
+        const msg = validateField(input);
+        showError(input, msg);
+        if (msg) {
+          if (!firstInvalid) firstInvalid = input;
+          allValid = false;
+        }
       });
+      if (firstInvalid) firstInvalid.focus();
+      return allValid;
+    }
 
-      if (!allValid) {
-        const el = document.getElementById('f-' + idFor(firstInvalid));
-        el.focus();
-        return;
-      }
-
-      form.hidden = true;
-      confirmPanel.hidden = false;
+    boardForms.forEach((form) => {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (validateForm(form)) {
+          writeBody.hidden = true;
+          confirmPanel.hidden = false;
+          window.scrollTo(0, 0);
+        }
+      });
+      form.querySelectorAll('[data-required="true"]').forEach((input) => {
+        input.addEventListener('blur', () => showError(input, validateField(input)));
+        ['input', 'change'].forEach((evt) =>
+          input.addEventListener(evt, () => {
+            const err = input.closest('.field').querySelector('.field__error');
+            if (err && err.textContent) showError(input, validateField(input));
+          })
+        );
+      });
     });
 
-    document.getElementById('btn-draft').addEventListener('click', () => {
-      toast.textContent = '임시저장되었습니다.';
-      toast.hidden = false;
-      setTimeout(() => (toast.hidden = true), 2400);
+    document.querySelectorAll('.btn-draft').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        toast.textContent = '임시저장되었습니다.';
+        toast.hidden = false;
+        setTimeout(() => (toast.hidden = true), 2400);
+      });
     });
   </script>
 </body>
